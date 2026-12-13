@@ -587,20 +587,30 @@
       background: #4c1d95;
     }
 
-    /* Controlos táteis (D-Pad) */
+    /* Zona isolada de controlos de jogo (Movimento + Habilidade) */
+    .gameplay-pad-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      margin-top: 2px;
+      background: #0d0b18;
+      border: 2px solid #4c1d95;
+      border-radius: 4px;
+    }
     .dpad {
       display: grid;
-      grid-template-columns: repeat(3, 54px);
-      grid-template-rows: repeat(2, 48px);
-      gap: 6px;
-      margin-top: 2px;
+      grid-template-columns: repeat(3, 58px);
+      grid-template-rows: repeat(2, 52px);
+      gap: 8px;
     }
     .dpad-btn {
       background: #171329;
       border: 2px solid #7e22ce;
       color: #facc15;
       font-family: "Press Start 2P", monospace;
-      font-size: 14px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -619,13 +629,30 @@
     .dpad-down { grid-column: 2; grid-row: 2; }
     .dpad-right { grid-column: 3; grid-row: 2; }
 
+    /* Secção separada para comandos de nível e sistema */
+    .system-panel {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 2px dashed #3b0764;
+      width: 94vw;
+      max-width: 612px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .system-label {
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      color: #7c3aed;
+      letter-spacing: 0.8px;
+    }
     .controls {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       justify-content: center;
-      width: 94vw;
-      max-width: 612px;
+      width: 100%;
     }
     button.action-btn {
       padding: 8px 10px;
@@ -647,6 +674,12 @@
     button.action-btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+    }
+    button.action-btn.confirming {
+      background: #b45309 !important;
+      border-color: #fde047 !important;
+      color: #fef9c3 !important;
+      box-shadow: 0 3px 0 #78350f !important;
     }
     button.freeze-btn {
       background: #0369a1;
@@ -809,26 +842,32 @@
         </div>
       </div>
 
-      <!-- Controlos táteis no ecrã -->
-      <div class="dpad" aria-label="Controlos direcionais">
-        <button class="dpad-btn dpad-up" data-dx="0" data-dy="-1" aria-label="Cima" type="button">▲</button>
-        <button class="dpad-btn dpad-left" data-dx="-1" data-dy="0" aria-label="Esquerda" type="button">◄</button>
-        <button class="dpad-btn dpad-down" data-dx="0" data-dy="1" aria-label="Baixo" type="button">▼</button>
-        <button class="dpad-btn dpad-right" data-dx="1" data-dy="0" aria-label="Direita" type="button">►</button>
+      <!-- Zona isolada de movimento e habilidade -->
+      <div class="gameplay-pad-zone">
+        <div class="dpad" aria-label="Controlos direcionais">
+          <button class="dpad-btn dpad-up" data-dx="0" data-dy="-1" aria-label="Cima" type="button">▲</button>
+          <button class="dpad-btn dpad-left" data-dx="-1" data-dy="0" aria-label="Esquerda" type="button">◄</button>
+          <button class="dpad-btn dpad-down" data-dx="0" data-dy="1" aria-label="Baixo" type="button">▼</button>
+          <button class="dpad-btn dpad-right" data-dx="1" data-dy="0" aria-label="Direita" type="button">►</button>
+        </div>
+        <button id="freezeBtn" class="action-btn freeze-btn hidden" type="button">❄️ Congelar (0)</button>
       </div>
       
-      <div class="controls">
-        <button id="freezeBtn" class="action-btn freeze-btn hidden" type="button">❄️ Congelar (0)</button>
-        <button id="restart" class="action-btn" type="button">Reiniciar</button>
-        <button id="restartAll" class="action-btn secondary" type="button">Nível 1</button>
-        <button id="menuBtn" class="action-btn secondary" type="button">Menu</button>
-        <button id="toggleSound" class="action-btn sound-btn" type="button">Som: ON</button>
-        <button id="clearRecords" class="action-btn danger" type="button">Limpar</button>
+      <!-- Zona separada de comandos de nível e sistema -->
+      <div class="system-panel">
+        <span class="system-label">OPÇÕES DO NÍVEL (2 CLIQUES PARA CONFIRMAR)</span>
+        <div class="controls">
+          <button id="restart" class="action-btn" data-default-label="Reiniciar" type="button">Reiniciar</button>
+          <button id="restartAll" class="action-btn secondary" data-default-label="Nível 1" type="button">Nível 1</button>
+          <button id="menuBtn" class="action-btn secondary" data-default-label="Menu" type="button">Menu</button>
+          <button id="toggleSound" class="action-btn sound-btn" type="button">Som: ON</button>
+          <button id="clearRecords" class="action-btn danger" data-default-label="Limpar" type="button">Limpar</button>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>LABIRINTO COM CHAVE • ARCADE v1.5</footer>
+  <footer>LABIRINTO COM CHAVE • ARCADE v1.6</footer>
 
   <script>
     const startScreenEl = document.getElementById("startScreen");
@@ -879,6 +918,7 @@
     let isPlaying = false;
     let activeShopTab = "skins";
     let modalMode = "retry";
+    const confirmTimers = new Map();
 
     const SKINS = [
       {
@@ -1212,7 +1252,6 @@
     let freezeUntil = 0;
     let chaseDelayTimeout = null;
 
-    // Cargas da partida atual
     let runShields = 0;
     let runFreezes = 0;
 
@@ -1224,6 +1263,40 @@
     let timerInterval = null;
     let enemyInterval = null;
     let timerStarted = false;
+
+    function resetConfirmButton(btn) {
+      if (!btn) return;
+      if (confirmTimers.has(btn)) {
+        clearTimeout(confirmTimers.get(btn));
+        confirmTimers.delete(btn);
+      }
+      btn.classList.remove("confirming");
+      if (btn.dataset.defaultLabel) {
+        btn.textContent = btn.dataset.defaultLabel;
+      }
+    }
+
+    function resetAllConfirmButtons() {
+      [restartBtn, restartAllBtn, menuBtn, clearRecordsBtn].forEach(resetConfirmButton);
+    }
+
+    function handleProtectedAction(btn, actionFn) {
+      if (btn.classList.contains("confirming")) {
+        resetConfirmButton(btn);
+        actionFn();
+        return;
+      }
+
+      resetAllConfirmButtons();
+      btn.classList.add("confirming");
+      btn.textContent = "Confirmar?";
+      playSound("locked");
+
+      const t = setTimeout(() => {
+        resetConfirmButton(btn);
+      }, 2800);
+      confirmTimers.set(btn, t);
+    }
 
     function getSavedData() {
       try {
@@ -1605,6 +1678,7 @@
     function loadLevel(index) {
       stopLoops();
       hideResultModal();
+      resetAllConfirmButtons();
       currentLevelIndex = index;
 
       const data = getSavedData();
@@ -1643,6 +1717,7 @@
       isPlaying = false;
       stopLoops();
       hideResultModal();
+      resetAllConfirmButtons();
       renderRecordsUI();
       shopScreenEl.classList.add("hidden");
       gameScreenEl.classList.add("hidden");
@@ -2249,7 +2324,6 @@
     tabUpgradesBtn.addEventListener("click", () => openShop("upgrades"));
 
     freezeBtn.addEventListener("click", triggerFreeze);
-    menuBtn.addEventListener("click", showStartScreen);
     modalMenuBtn.addEventListener("click", showStartScreen);
     modalPrimaryBtn.addEventListener("click", () => {
       if (modalMode === "restartAll") {
@@ -2259,8 +2333,9 @@
       }
     });
 
-    restartBtn.addEventListener("click", () => loadLevel(currentLevelIndex));
-    restartAllBtn.addEventListener("click", () => loadLevel(0));
+    menuBtn.addEventListener("click", () => handleProtectedAction(menuBtn, showStartScreen));
+    restartBtn.addEventListener("click", () => handleProtectedAction(restartBtn, () => loadLevel(currentLevelIndex)));
+    restartAllBtn.addEventListener("click", () => handleProtectedAction(restartAllBtn, () => loadLevel(0)));
     
     toggleSoundBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
@@ -2271,7 +2346,7 @@
       }
     });
 
-    clearRecordsBtn.addEventListener("click", () => {
+    clearRecordsBtn.addEventListener("click", () => handleProtectedAction(clearRecordsBtn, () => {
       try {
         localStorage.removeItem(STORAGE_KEY);
       } catch (e) {}
@@ -2279,7 +2354,7 @@
       updateConsumableBadges();
       statusEl.classList.remove("danger-text", "bonus-text");
       statusEl.textContent = "Progresso, recordes e loja repostos!";
-    });
+    }));
 
     renderRecordsUI();
   </script>
