@@ -8,33 +8,51 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-dark: #07070c;
+      --panel-bg: #100e1c;
+      --panel-alt: #171329;
+      --panel-deep: #090811;
+      --purple-border: #a855f7;
+      --purple-mid: #4c1d95;
+      --cyan-accent: #38bdf8;
+      --green-accent: #4ade80;
+      --gold-accent: #facc15;
+      --rose-accent: #fb7185;
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+    }
+
     * {
       box-sizing: border-box;
       user-select: none;
       -webkit-user-select: none;
     }
+
     body {
       font-family: "VT323", monospace;
       background:
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.14), transparent 55%),
         repeating-linear-gradient(
           0deg,
-          rgba(255, 255, 255, 0.025) 0px,
-          rgba(255, 255, 255, 0.025) 1px,
+          rgba(255, 255, 255, 0.022) 0px,
+          rgba(255, 255, 255, 0.022) 1px,
           transparent 1px,
           transparent 3px
         ),
-        #07070c;
-      color: #f5f3ff;
+        var(--bg-dark);
+      color: var(--text-main);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       min-height: 100vh;
       margin: 0;
-      padding: 16px 12px 12px;
-      gap: 12px;
+      padding: 8px;
+      gap: 6px;
       touch-action: manipulation;
     }
+
     .hidden {
       display: none !important;
     }
@@ -50,34 +68,38 @@
 
     /* Ecrã Inicial */
     .start-screen {
-      background: #100e1c;
-      border: 3px solid #a855f7;
-      border-radius: 4px;
-      padding: 24px 20px;
-      max-width: 470px;
+      background: var(--panel-bg);
+      border: 3px solid var(--purple-border);
+      border-radius: 6px;
+      padding: 18px 16px;
+      max-width: 490px;
       width: 94vw;
       text-align: center;
-      box-shadow: 0 0 0 3px #1e1633, 8px 8px 0 #4c1d95;
+      box-shadow: 0 0 0 3px #1e1633, 8px 8px 0 var(--purple-mid);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 11px;
     }
+
     .top-meta {
       display: flex;
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .start-badge {
       display: inline-block;
       background: #2e1065;
-      color: #facc15;
-      border: 2px solid #facc15;
+      color: var(--gold-accent);
+      border: 2px solid var(--gold-accent);
       font-family: "Press Start 2P", monospace;
       font-size: 9px;
       letter-spacing: 0.8px;
       padding: 6px 10px;
+      border-radius: 2px;
     }
+
     .champ-badge {
       display: inline-block;
       background: #422006;
@@ -86,116 +108,270 @@
       font-family: "Press Start 2P", monospace;
       font-size: 9px;
       padding: 6px 10px;
+      border-radius: 2px;
     }
+
     .start-screen h1 {
-      margin: 8px 0 4px;
+      margin: 6px 0 4px;
       font-family: "Press Start 2P", monospace;
-      font-size: 19px;
+      font-size: 18px;
       line-height: 1.45;
-      color: #4ade80;
+      color: var(--green-accent);
       text-shadow: 3px 3px 0 #14532d;
     }
+
     .start-subtitle {
       margin: 0;
-      font-size: 20px;
-      color: #c4b5fd;
-    }
-    .rules-box {
-      background: #090811;
-      border: 2px solid #4c1d95;
-      padding: 12px 15px;
-      text-align: left;
       font-size: 19px;
-      line-height: 1.32;
-      color: #e9d5ff;
+      color: var(--text-muted);
     }
-    .rules-box strong.rules-title {
-      display: block;
-      font-family: "Press Start 2P", monospace;
-      font-size: 10px;
-      color: #facc15;
-      margin-bottom: 8px;
-    }
-    .rules-box ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-    .rules-box li {
-      margin-bottom: 5px;
-    }
-    .rules-box li:last-child {
-      margin-bottom: 0;
-    }
-    .badge-key { color: #facc15; }
-    .badge-door { color: #4ade80; }
-    .badge-enemy { color: #fb7185; }
-    .badge-crystal { color: #38bdf8; }
 
-    .start-stats-row {
+    .menu-section-card {
+      background: var(--panel-alt);
+      border: 2px solid #7e22ce;
+      border-radius: 4px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
       gap: 7px;
     }
-    .start-record {
-      font-size: 19px;
-      color: #c4b5fd;
-      background: #171329;
-      border: 2px solid #6b21a8;
-      padding: 7px 12px;
+
+    .mode-title {
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      color: var(--gold-accent);
+      letter-spacing: 0.6px;
     }
+
+    .mode-buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .mode-btn {
+      padding: 8px 4px;
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      background: var(--panel-deep);
+      border: 2px solid var(--purple-mid);
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.1s;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--purple-border);
+      color: var(--text-main);
+    }
+
+    .mode-btn.active {
+      background: var(--purple-mid);
+      border-color: var(--green-accent);
+      color: var(--green-accent);
+      box-shadow: 0 2px 0 #14532d;
+    }
+
+    .mode-desc {
+      font-size: 17px;
+      color: #e9d5ff;
+      line-height: 1.15;
+      min-height: 20px;
+    }
+
+    .level-buttons {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+    }
+
+    .lvl-btn {
+      padding: 7px 0;
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      background: var(--panel-deep);
+      border: 2px solid var(--purple-mid);
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .lvl-btn:hover {
+      border-color: var(--purple-border);
+    }
+
+    .lvl-btn.active {
+      background: var(--purple-mid);
+      border-color: var(--gold-accent);
+      color: var(--gold-accent);
+    }
+
+    /* Cartão de Missões Rápidas no Menu */
+    .missions-box {
+      background: var(--panel-deep);
+      border: 2px solid #0284c7;
+      border-radius: 4px;
+      padding: 9px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .missions-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      color: var(--cyan-accent);
+    }
+
+    .mission-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      color: #e0f2fe;
+      line-height: 1.15;
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+    }
+
+    .mission-row:last-child {
+      border-bottom: none;
+    }
+
+    .mission-row.done {
+      color: var(--green-accent);
+    }
+
+    .mission-reward {
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      color: var(--gold-accent);
+      flex-shrink: 0;
+    }
+
+    .mission-row.done .mission-reward {
+      color: var(--green-accent);
+    }
+
+    .rules-box {
+      background: var(--panel-deep);
+      border: 2px solid var(--purple-mid);
+      border-radius: 4px;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 18px;
+      line-height: 1.25;
+      color: #e9d5ff;
+    }
+
+    .rules-box strong.rules-title {
+      display: block;
+      font-family: "Press Start 2P", monospace;
+      font-size: 9px;
+      color: var(--gold-accent);
+      margin-bottom: 6px;
+    }
+
+    .rules-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .rules-box li {
+      margin-bottom: 4px;
+    }
+
+    .rules-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge-key { color: var(--gold-accent); }
+    .badge-enemy { color: var(--rose-accent); }
+    .badge-crystal { color: var(--cyan-accent); }
+
+    .start-stats-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .start-record {
+      font-size: 18px;
+      color: var(--text-muted);
+      background: var(--panel-alt);
+      border: 2px solid #6b21a8;
+      border-radius: 3px;
+      padding: 6px 10px;
+    }
+
     .start-record strong {
-      color: #4ade80;
+      color: var(--green-accent);
       font-weight: normal;
     }
+
     .start-crystals {
       font-family: "Press Start 2P", monospace;
       font-size: 10px;
-      color: #38bdf8;
+      color: var(--cyan-accent);
       background: #0c192c;
       border: 2px solid #0284c7;
-      padding: 8px 12px;
+      border-radius: 3px;
+      padding: 8px 10px;
     }
+
     .start-actions {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
       gap: 10px;
     }
+
     .play-btn {
-      padding: 13px 14px;
+      padding: 12px 14px;
       font-family: "Press Start 2P", monospace;
       font-size: 12px;
       line-height: 1.35;
       border: 2px solid #bbf7d0;
-      border-radius: 2px;
+      border-radius: 3px;
       background: #16a34a;
       color: #f0fdf4;
       cursor: pointer;
       box-shadow: 0 5px 0 #14532d;
       transition: transform 0.05s, background 0.1s;
     }
+
     .play-btn:hover {
       background: #22c55e;
     }
+
     .play-btn:active {
       transform: translateY(3px);
       box-shadow: 0 2px 0 #14532d;
     }
+
     .shop-open-btn {
-      padding: 13px 12px;
+      padding: 12px 12px;
       font-family: "Press Start 2P", monospace;
       font-size: 11px;
       line-height: 1.35;
       border: 2px solid #7dd3fc;
-      border-radius: 2px;
+      border-radius: 3px;
       background: #0369a1;
       color: #f0f9ff;
       cursor: pointer;
       box-shadow: 0 5px 0 #0c4a6e;
       transition: transform 0.05s, background 0.1s;
     }
+
     .shop-open-btn:hover {
       background: #0284c7;
     }
+
     .shop-open-btn:active {
       transform: translateY(3px);
       box-shadow: 0 2px 0 #0c4a6e;
@@ -203,133 +379,176 @@
 
     /* Ecrã da Loja */
     .shop-screen {
-      background: #100e1c;
-      border: 3px solid #38bdf8;
-      border-radius: 4px;
-      padding: 22px 18px;
-      max-width: 520px;
+      background: var(--panel-bg);
+      border: 3px solid var(--cyan-accent);
+      border-radius: 6px;
+      padding: 18px 16px;
+      max-width: 540px;
       width: 94vw;
       box-shadow: 0 0 0 3px #0c192c, 8px 8px 0 #0369a1;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
+
     .shop-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
     }
+
     .shop-header h2 {
       margin: 0;
       font-family: "Press Start 2P", monospace;
-      font-size: 15px;
-      color: #38bdf8;
+      font-size: 14px;
+      color: var(--cyan-accent);
     }
+
     .shop-wallet {
       font-family: "Press Start 2P", monospace;
       font-size: 10px;
       padding: 6px 10px;
       background: #0c192c;
-      border: 2px solid #38bdf8;
+      border: 2px solid var(--cyan-accent);
       color: #7dd3fc;
+      border-radius: 2px;
     }
+
     .shop-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
+
     .tab-btn {
-      padding: 9px 10px;
+      padding: 8px 6px;
       font-family: "Press Start 2P", monospace;
-      font-size: 9px;
-      background: #171329;
-      border: 2px solid #4c1d95;
-      color: #c4b5fd;
+      font-size: 8px;
+      background: var(--panel-alt);
+      border: 2px solid var(--purple-mid);
+      color: var(--text-muted);
       cursor: pointer;
+      border-radius: 2px;
     }
+
     .tab-btn.active {
-      background: #4c1d95;
-      border-color: #facc15;
-      color: #facc15;
+      background: var(--purple-mid);
+      border-color: var(--gold-accent);
+      color: var(--gold-accent);
     }
+
     .shop-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 54vh;
+      max-height: 55vh;
       overflow-y: auto;
-      padding-right: 2px;
+      padding-right: 4px;
     }
+
     .shop-item {
-      background: #090811;
+      background: var(--panel-deep);
       border: 2px solid #3b0764;
-      padding: 10px 12px;
+      border-radius: 4px;
+      padding: 9px 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
+
+    .shop-item.special-item {
+      border-color: #f59e0b;
+      background: #140f08;
+    }
+
     .shop-item-info {
       display: flex;
       align-items: center;
       gap: 10px;
       text-align: left;
     }
+
     .skin-swatch {
       width: 24px;
       height: 24px;
-      border: 2px solid #f5f3ff;
+      border: 2px solid var(--text-main);
+      border-radius: 2px;
       flex-shrink: 0;
     }
+
+    .trail-swatch {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #7dd3fc;
+      border-radius: 2px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0c192c;
+      font-size: 14px;
+    }
+
     .shop-item-title {
       font-family: "Press Start 2P", monospace;
-      font-size: 10px;
-      color: #f5f3ff;
+      font-size: 9px;
+      color: var(--text-main);
       margin-bottom: 4px;
       line-height: 1.3;
     }
+
     .shop-item-desc {
-      font-size: 18px;
-      color: #c4b5fd;
+      font-size: 17px;
+      color: var(--text-muted);
       line-height: 1.15;
     }
+
     .shop-action-btn {
       padding: 8px 10px;
       font-family: "Press Start 2P", monospace;
       font-size: 8px;
-      border: 2px solid #4ade80;
+      border: 2px solid var(--green-accent);
       background: #15803d;
       color: #f0fdf4;
       cursor: pointer;
+      border-radius: 2px;
       flex-shrink: 0;
     }
+
     .shop-action-btn:hover:not(:disabled) {
       background: #16a34a;
     }
+
     .shop-action-btn.equipped {
       background: #422006;
-      border-color: #facc15;
-      color: #facc15;
+      border-color: var(--gold-accent);
+      color: var(--gold-accent);
     }
+
     .shop-action-btn.locked-champ {
       background: #1f2937;
       border-color: #6b7280;
       color: #9ca3af;
       cursor: not-allowed;
     }
+
     .shop-action-btn:disabled:not(.equipped):not(.locked-champ) {
       background: #1f2937;
       border-color: #4b5563;
       color: #9ca3af;
       cursor: not-allowed;
     }
+
     .shop-footer-msg {
-      font-size: 18px;
-      color: #4ade80;
+      font-size: 17px;
+      color: var(--green-accent);
       text-align: center;
-      min-height: 22px;
+      min-height: 20px;
     }
 
     /* Ecrã de Jogo */
@@ -337,60 +556,76 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       width: 100%;
       max-width: 620px;
     }
+
     .game-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      width: 94vw;
+      width: 96vw;
       max-width: 612px;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
+
     .game-title {
       margin: 0;
       font-family: "Press Start 2P", monospace;
-      font-size: 14px;
-      color: #4ade80;
+      font-size: 12px;
+      color: var(--green-accent);
       text-shadow: 2px 2px 0 #14532d;
     }
+
     .header-badges {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
       flex-wrap: wrap;
     }
+
+    .mode-badge {
+      font-family: "Press Start 2P", monospace;
+      font-size: 8px;
+      padding: 4px 7px;
+      background: #2e1065;
+      border: 2px solid var(--purple-border);
+      color: #e9d5ff;
+    }
+
     .crystal-badge {
       font-family: "Press Start 2P", monospace;
-      font-size: 9px;
-      padding: 6px 9px;
+      font-size: 8px;
+      padding: 4px 7px;
       background: #0c192c;
-      border: 2px solid #38bdf8;
-      color: #38bdf8;
+      border: 2px solid var(--cyan-accent);
+      color: var(--cyan-accent);
     }
+
     .shield-badge {
       font-family: "Press Start 2P", monospace;
-      font-size: 9px;
-      padding: 6px 9px;
+      font-size: 8px;
+      padding: 4px 7px;
       background: #052e16;
-      border: 2px solid #4ade80;
-      color: #4ade80;
+      border: 2px solid var(--green-accent);
+      color: var(--green-accent);
     }
+
     .key-status {
       font-family: "Press Start 2P", monospace;
-      font-size: 9px;
-      padding: 6px 9px;
-      background: #171329;
+      font-size: 8px;
+      padding: 4px 7px;
+      background: var(--panel-alt);
       border: 2px solid #581c87;
       color: #a78bfa;
     }
+
     .key-status.has-key {
       background: #4c0519;
-      border-color: #fb7185;
-      color: #facc15;
+      border-color: var(--rose-accent);
+      color: var(--gold-accent);
       animation: pulseAlert 0.7s infinite alternate;
     }
 
@@ -399,99 +634,122 @@
       to { transform: scale(1.04); }
     }
 
-    /* Grelha de estatísticas */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      width: 94vw;
+      gap: 6px;
+      width: 96vw;
       max-width: 612px;
     }
+
     .stat-card {
-      background: #100e1c;
+      background: var(--panel-bg);
       border: 2px solid #581c87;
-      padding: 8px 10px;
+      border-radius: 3px;
+      padding: 5px 6px;
       text-align: center;
-      box-shadow: 3px 3px 0 #2e1065;
+      box-shadow: 2px 2px 0 #2e1065;
     }
+
     .stat-label {
       display: block;
       font-family: "Press Start 2P", monospace;
-      font-size: 8px;
+      font-size: 7px;
       text-transform: uppercase;
       color: #a78bfa;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
+
     .stat-value {
       font-family: "Press Start 2P", monospace;
-      font-size: 13px;
+      font-size: 11px;
     }
-    .stat-level { color: #facc15; }
-    .stat-time { color: #4ade80; }
+
+    .stat-level { color: var(--gold-accent); }
+    .stat-time { color: var(--green-accent); }
+    .stat-time.urgent {
+      color: var(--rose-accent);
+      animation: pulseAlert 0.5s infinite alternate;
+    }
     .stat-steps { color: #f472b6; }
 
     .records-bar {
       display: flex;
-      gap: 16px;
-      font-size: 18px;
+      gap: 10px;
+      font-size: 16px;
       background: #0c0a14;
-      padding: 5px 12px;
+      padding: 3px 10px;
       border: 2px solid #3b0764;
-      color: #c4b5fd;
+      border-radius: 3px;
+      color: var(--text-muted);
       flex-wrap: wrap;
       justify-content: center;
-      width: 94vw;
+      width: 96vw;
       max-width: 612px;
     }
+
     .records-bar span strong {
-      color: #4ade80;
+      color: var(--green-accent);
       font-weight: normal;
     }
 
     .info {
-      font-size: 20px;
+      font-size: 18px;
       text-align: center;
-      width: 94vw;
+      width: 96vw;
       max-width: 612px;
-      min-height: 24px;
-      color: #f5f3ff;
-      padding: 2px 8px;
-    }
-    .info.danger-text {
-      color: #fb7185;
-    }
-    .info.bonus-text {
-      color: #38bdf8;
+      min-height: 20px;
+      color: var(--text-main);
+      padding: 0 4px;
+      line-height: 1.15;
     }
 
-    /* Contentor do Canvas + Cartão de Resultado */
+    .info.danger-text {
+      color: var(--rose-accent);
+    }
+
+    .info.bonus-text {
+      color: var(--cyan-accent);
+    }
+
+    .info.fury-text {
+      color: #fb923c;
+    }
+
     .board-wrapper {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      max-width: 94vw;
+      max-width: 96vw;
     }
+
     canvas {
       background: #0b0914;
-      border: 3px solid #a855f7;
-      border-radius: 2px;
-      box-shadow: 0 0 0 3px #2e1065, 6px 6px 0 #4c1d95;
-      max-width: 94vw;
+      border: 3px solid var(--purple-border);
+      border-radius: 3px;
+      box-shadow: 0 0 0 2px #2e1065, 4px 4px 0 var(--purple-mid);
+      max-width: 96vw;
       height: auto;
       display: block;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
+
     canvas.chase-mode {
       border-color: #f43f5e;
-      box-shadow: 0 0 0 3px #881337, 6px 6px 0 #be123c;
-    }
-    canvas.frozen-mode {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px #0c4a6e, 6px 6px 0 #0284c7;
+      box-shadow: 0 0 0 2px #881337, 4px 4px 0 #be123c;
     }
 
-    /* Sobreposição de Vitória / Derrota */
+    canvas.frozen-mode {
+      border-color: var(--cyan-accent);
+      box-shadow: 0 0 0 2px #0c4a6e, 4px 4px 0 #0284c7;
+    }
+
+    canvas.fury-mode {
+      border-color: #f97316;
+      box-shadow: 0 0 0 2px #7c2d12, 4px 4px 0 #ea580c;
+    }
+
     .result-overlay {
       position: absolute;
       inset: 0;
@@ -499,118 +757,134 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
       z-index: 10;
     }
+
     .result-card {
-      background: #100e1c;
-      border: 3px solid #a855f7;
-      padding: 20px 18px;
-      max-width: 330px;
+      background: var(--panel-bg);
+      border: 3px solid var(--purple-border);
+      border-radius: 4px;
+      padding: 16px 14px;
+      max-width: 310px;
       width: 100%;
       text-align: center;
-      box-shadow: 6px 6px 0 #2e1065;
+      box-shadow: 5px 5px 0 #2e1065;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
+
     .result-card.win {
-      border-color: #4ade80;
+      border-color: var(--green-accent);
     }
+
     .result-card.lose {
-      border-color: #fb7185;
+      border-color: var(--rose-accent);
     }
+
     .result-title {
       margin: 0;
       font-family: "Press Start 2P", monospace;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.4;
     }
+
     .result-card.win .result-title {
-      color: #4ade80;
+      color: var(--green-accent);
     }
+
     .result-card.lose .result-title {
-      color: #fb7185;
+      color: var(--rose-accent);
     }
+
     .result-summary {
       margin: 0;
-      font-size: 20px;
-      line-height: 1.3;
-      color: #f5f3ff;
+      font-size: 18px;
+      line-height: 1.25;
+      color: var(--text-main);
     }
+
     .result-record-badge {
       font-family: "Press Start 2P", monospace;
-      font-size: 9px;
-      color: #090811;
-      background: #facc15;
-      padding: 6px 8px;
+      font-size: 8px;
+      color: var(--panel-deep);
+      background: var(--gold-accent);
+      padding: 5px 8px;
     }
+
     .result-reward-box {
       font-family: "Press Start 2P", monospace;
-      font-size: 9px;
-      line-height: 1.45;
+      font-size: 8px;
+      line-height: 1.4;
       color: #fef08a;
       background: #422006;
       border: 2px solid #f59e0b;
-      padding: 8px;
+      padding: 7px;
     }
+
     .result-actions {
       display: flex;
       gap: 8px;
       justify-content: center;
-      margin-top: 4px;
+      margin-top: 2px;
     }
+
     .result-actions button {
       flex: 1;
-      padding: 10px 10px;
+      padding: 9px 8px;
       font-family: "Press Start 2P", monospace;
       font-size: 9px;
       border: 2px solid transparent;
       cursor: pointer;
     }
+
     .btn-primary-modal {
       background: #16a34a;
       border-color: #bbf7d0 !important;
       color: #f0fdf4;
       box-shadow: 0 3px 0 #14532d;
     }
+
     .btn-primary-modal:hover {
       background: #22c55e;
     }
+
     .btn-secondary-modal {
       background: #2e1065;
-      border-color: #a855f7 !important;
-      color: #f5f3ff;
+      border-color: var(--purple-border) !important;
+      color: var(--text-main);
       box-shadow: 0 3px 0 #170836;
     }
+
     .btn-secondary-modal:hover {
-      background: #4c1d95;
+      background: var(--purple-mid);
     }
 
-    /* Zona isolada de controlos de jogo (Movimento + Habilidade) */
     .gameplay-pad-zone {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding: 12px 18px;
-      margin-top: 2px;
+      gap: 8px;
+      padding: 8px 14px;
       background: #0d0b18;
-      border: 2px solid #4c1d95;
+      border: 2px solid var(--purple-mid);
       border-radius: 4px;
     }
+
     .dpad {
       display: grid;
-      grid-template-columns: repeat(3, 58px);
-      grid-template-rows: repeat(2, 52px);
-      gap: 8px;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(2, 44px);
+      gap: 6px;
     }
+
     .dpad-btn {
-      background: #171329;
+      background: var(--panel-alt);
       border: 2px solid #7e22ce;
-      color: #facc15;
+      color: var(--gold-accent);
       font-family: "Press Start 2P", monospace;
-      font-size: 15px;
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -619,117 +893,164 @@
       box-shadow: 0 3px 0 #3b0764;
       transition: transform 0.05s, background 0.1s;
     }
+
     .dpad-btn:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 #3b0764;
       background: #581c87;
     }
+
     .dpad-up { grid-column: 2; grid-row: 1; }
     .dpad-left { grid-column: 1; grid-row: 2; }
     .dpad-down { grid-column: 2; grid-row: 2; }
     .dpad-right { grid-column: 3; grid-row: 2; }
 
-    /* Secção separada para comandos de nível e sistema */
+    .skills-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
     .system-panel {
-      margin-top: 14px;
-      padding-top: 12px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 2px dashed #3b0764;
-      width: 94vw;
+      width: 96vw;
       max-width: 612px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
+
     .system-label {
       font-family: "Press Start 2P", monospace;
-      font-size: 8px;
+      font-size: 7px;
       color: #7c3aed;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
+      text-align: center;
     }
+
     .controls {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       justify-content: center;
       width: 100%;
     }
+
     button.action-btn {
-      padding: 8px 10px;
+      padding: 7px 8px;
       font-family: "Press Start 2P", monospace;
-      font-size: 9px;
-      border: 2px solid #a855f7;
-      background: #4c1d95;
-      color: #f5f3ff;
+      font-size: 8px;
+      border: 2px solid var(--purple-border);
+      background: var(--purple-mid);
+      color: var(--text-main);
       cursor: pointer;
-      box-shadow: 0 3px 0 #2e1065;
+      box-shadow: 0 2px 0 #2e1065;
+      border-radius: 2px;
     }
+
     button.action-btn:hover:not(:disabled) {
       background: #6b21a8;
     }
+
     button.action-btn:active:not(:disabled) {
       transform: translateY(2px);
       box-shadow: 0 1px 0 #2e1065;
     }
+
     button.action-btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
     }
+
     button.action-btn.confirming {
       background: #b45309 !important;
       border-color: #fde047 !important;
       color: #fef9c3 !important;
-      box-shadow: 0 3px 0 #78350f !important;
+      box-shadow: 0 2px 0 #78350f !important;
     }
+
     button.freeze-btn {
       background: #0369a1;
       border-color: #7dd3fc;
       color: #f0f9ff;
-      box-shadow: 0 3px 0 #0c4a6e;
+      box-shadow: 0 2px 0 #0c4a6e;
     }
+
     button.freeze-btn:hover:not(:disabled) {
       background: #0284c7;
     }
+
+    button.fury-btn {
+      background: #c2410c;
+      border-color: #fdba74;
+      color: #fff7ed;
+      box-shadow: 0 2px 0 #7c2d12;
+    }
+
+    button.fury-btn:hover:not(:disabled) {
+      background: #ea580c;
+    }
+
+    button.ghost-btn {
+      background: #6d28d9;
+      border-color: #ddd6fe;
+      color: var(--text-main);
+      box-shadow: 0 2px 0 #3b0764;
+    }
+
+    button.ghost-btn:hover:not(:disabled) {
+      background: #7c3aed;
+    }
+
     button.secondary {
-      background: #171329;
+      background: var(--panel-alt);
       border-color: #6b21a8;
       color: #ddd6fe;
     }
+
     button.secondary:hover {
       background: #2e1065;
     }
+
     button.sound-btn {
       background: #065f46;
       border-color: #34d399;
       color: #ecfdf5;
-      box-shadow: 0 3px 0 #022c22;
+      box-shadow: 0 2px 0 #022c22;
     }
+
     button.sound-btn:hover {
       background: #047857;
     }
+
     button.sound-btn.muted {
       background: #1f2937;
       border-color: #6b7280;
       color: #9ca3af;
-      box-shadow: 0 3px 0 #111827;
+      box-shadow: 0 2px 0 #111827;
     }
+
     button.danger {
       background: #881337;
-      border-color: #fb7185;
+      border-color: var(--rose-accent);
       color: #ffe4e6;
-      box-shadow: 0 3px 0 #4c0519;
+      box-shadow: 0 2px 0 #4c0519;
     }
+
     button.danger:hover {
       background: #9f1239;
     }
 
-    /* Rodapé discreto */
     footer {
       font-family: "Press Start 2P", monospace;
-      font-size: 9px;
+      font-size: 8px;
       color: #7c3aed;
       text-align: center;
-      padding-top: 4px;
+      padding-top: 2px;
     }
   </style>
 </head>
@@ -740,20 +1061,58 @@
     <section id="startScreen" class="start-screen">
       <div>
         <div class="top-meta">
-          <span class="start-badge">ARCADE • 5 NÍVEIS</span>
+          <span class="start-badge">ARCADE • 8 NÍVEIS</span>
           <span id="champBadge" class="champ-badge hidden">👑 CAMPEÃO: 0x</span>
         </div>
         <h1>LABIRINTO COM CHAVE</h1>
-        <p class="start-subtitle">Apanha cristais, melhora na loja e foge na perseguição.</p>
+        <p class="start-subtitle">8 níveis, missões, cosméticos e vantagens na loja.</p>
+      </div>
+
+      <div style="background: #271606; border: 2px solid #f59e0b; border-radius: 4px; padding: 8px 11px; font-size: 17px; line-height: 1.2; color: #fef08a; text-align: center;">
+        Esta versão do jogo está concluída e não vai receber mais atualizações. Obrigado por jogar!
+      </div>
+
+      <div class="menu-section-card">      </div>
+
+      <div class="menu-section-card">
+        <span class="mode-title">ESCOLHE O MODO:</span>
+        <div class="mode-buttons">
+          <button id="modeNormalBtn" class="mode-btn active" type="button">NORMAL</button>
+          <button id="modeTimedBtn" class="mode-btn" type="button">RELÓGIO</button>
+          <button id="modePuristBtn" class="mode-btn" type="button">PURISTA</button>
+        </div>
+        <div id="modeDesc" class="mode-desc">Campanha de 8 níveis com as tuas vantagens ativas.</div>
+      </div>
+
+      <div class="menu-section-card">
+        <span class="mode-title">NÍVEL INICIAL:</span>
+        <div id="levelSelectButtons" class="level-buttons">
+          <button class="lvl-btn active" data-lvl="0" type="button">1</button>
+          <button class="lvl-btn" data-lvl="1" type="button">2</button>
+          <button class="lvl-btn" data-lvl="2" type="button">3</button>
+          <button class="lvl-btn" data-lvl="3" type="button">4</button>
+          <button class="lvl-btn" data-lvl="4" type="button">5</button>
+          <button class="lvl-btn" data-lvl="5" type="button">6</button>
+          <button class="lvl-btn" data-lvl="6" type="button">7</button>
+          <button class="lvl-btn" data-lvl="7" type="button">8</button>
+        </div>
+      </div>
+
+      <div id="missionsBox" class="missions-box">
+        <div class="missions-header">
+          <span>MISSÕES RÁPIDAS</span>
+          <span id="missionsCounter">0 / 3</span>
+        </div>
+        <div id="missionsList"></div>
       </div>
 
       <div class="rules-box">
         <strong class="rules-title">REGRAS DO JOGO:</strong>
         <ul>
           <li>Apanha <span class="badge-crystal">cristais azuis</span> para ganhar moedas e <strong>-1s</strong> no tempo.</li>
-          <li>Usa os cristais na <strong>LOJA</strong> em visuais, radar, íman, escudo ou congelar.</li>
+          <li>Usa os cristais na <strong>LOJA</strong> em visuais, trilhas e vantagens.</li>
           <li>Ao pegar a <span class="badge-key">chave dourada</span>, ativa o <span class="badge-enemy">MODO PERSEGUIÇÃO</span>!</li>
-          <li>Termina os 5 níveis para ganhares <strong>+10 💎</strong> e a skin de <strong>Campeão</strong>.</li>
+          <li>Termina os 8 níveis para ganhares <strong>+10 💎</strong> e a skin de <strong>Campeão</strong>.</li>
         </ul>
       </div>
 
@@ -762,7 +1121,7 @@
           CRISTAIS ACUMULADOS: 0
         </div>
         <div id="startRecordDisplay" class="start-record">
-          Recorde Total (5 Níveis): <strong>--</strong>
+          Recorde Total (8 Níveis): <strong>--</strong>
         </div>
       </div>
 
@@ -780,7 +1139,8 @@
       </div>
 
       <div class="shop-tabs">
-        <button id="tabSkinsBtn" class="tab-btn active" type="button">VISUAIS (SKINS)</button>
+        <button id="tabSkinsBtn" class="tab-btn active" type="button">VISUAIS</button>
+        <button id="tabTrailsBtn" class="tab-btn" type="button">TRILHAS</button>
         <button id="tabUpgradesBtn" class="tab-btn" type="button">VANTAGENS</button>
       </div>
 
@@ -796,8 +1156,9 @@
       <div class="game-header">
         <h1 class="game-title">LABIRINTO</h1>
         <div class="header-badges">
+          <span id="modeBadge" class="mode-badge">NORMAL</span>
           <span id="crystalBadge" class="crystal-badge">💎 0</span>
-          <span id="shieldBadge" class="shield-badge hidden">🛡️ ESCUDO</span>
+          <span id="shieldBadge" class="shield-badge hidden">🛡️ x0</span>
           <span id="keyStatusBadge" class="key-status">CHAVE: NÃO</span>
         </div>
       </div>
@@ -805,10 +1166,10 @@
       <div class="stats-grid">
         <div class="stat-card">
           <span class="stat-label">NÍVEL</span>
-          <span class="stat-value stat-level" id="levelDisplay">1 / 5</span>
+          <span class="stat-value stat-level" id="levelDisplay">1 / 8</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">TEMPO</span>
+          <span class="stat-label" id="timeLabel">TEMPO</span>
           <span class="stat-value stat-time" id="timeDisplay">0s</span>
         </div>
         <div class="stat-card">
@@ -819,7 +1180,7 @@
 
       <div class="records-bar">
         <span id="levelRecordDisplay">Recorde Nível 1: <strong>--</strong></span>
-        <span id="totalRecordDisplay">Recorde Total (5 Níveis): <strong>--</strong></span>
+        <span id="totalRecordDisplay">Recorde Total (8 Níveis): <strong>--</strong></span>
       </div>
 
       <div class="info" id="status">Apanha cristais (-1s), pega a chave e foge!</div>
@@ -827,7 +1188,6 @@
       <div class="board-wrapper">
         <canvas id="game"></canvas>
 
-        <!-- Cartão de Resultado (Vitória / Derrota) -->
         <div id="resultOverlay" class="result-overlay hidden">
           <div id="resultCard" class="result-card">
             <h2 id="resultTitle" class="result-title">GAME OVER</h2>
@@ -842,7 +1202,6 @@
         </div>
       </div>
 
-      <!-- Zona isolada de movimento e habilidade -->
       <div class="gameplay-pad-zone">
         <div class="dpad" aria-label="Controlos direcionais">
           <button class="dpad-btn dpad-up" data-dx="0" data-dy="-1" aria-label="Cima" type="button">▲</button>
@@ -850,12 +1209,15 @@
           <button class="dpad-btn dpad-down" data-dx="0" data-dy="1" aria-label="Baixo" type="button">▼</button>
           <button class="dpad-btn dpad-right" data-dx="1" data-dy="0" aria-label="Direita" type="button">►</button>
         </div>
-        <button id="freezeBtn" class="action-btn freeze-btn hidden" type="button">❄️ Congelar (0)</button>
+        <div id="skillsBar" class="skills-bar hidden">
+          <button id="freezeBtn" class="action-btn freeze-btn hidden" type="button">❄️ Congelar (0)</button>
+          <button id="furyBtn" class="action-btn fury-btn hidden" type="button">🔥 Fúria (0)</button>
+          <button id="ghostBtn" class="action-btn ghost-btn hidden" type="button">👻 Fantasma (0)</button>
+        </div>
       </div>
       
-      <!-- Zona separada de comandos de nível e sistema -->
       <div class="system-panel">
-        <span class="system-label">OPÇÕES DO NÍVEL (2 CLIQUES PARA CONFIRMAR)</span>
+        <span class="system-label">OPÇÕES (2 CLIQUES)</span>
         <div class="controls">
           <button id="restart" class="action-btn" data-default-label="Reiniciar" type="button">Reiniciar</button>
           <button id="restartAll" class="action-btn secondary" data-default-label="Nível 1" type="button">Nível 1</button>
@@ -867,7 +1229,7 @@
     </section>
   </main>
 
-  <footer>LABIRINTO COM CHAVE • ARCADE v1.6</footer>
+  <footer>LABIRINTO COM CHAVE • ARCADE v1.8</footer>
 
   <script>
     const startScreenEl = document.getElementById("startScreen");
@@ -877,11 +1239,22 @@
     const openShopBtn = document.getElementById("openShopBtn");
     const backFromShopBtn = document.getElementById("backFromShopBtn");
     const tabSkinsBtn = document.getElementById("tabSkinsBtn");
+    const tabTrailsBtn = document.getElementById("tabTrailsBtn");
     const tabUpgradesBtn = document.getElementById("tabUpgradesBtn");
     const shopListEl = document.getElementById("shopList");
     const shopWalletDisplayEl = document.getElementById("shopWalletDisplay");
     const shopFeedbackEl = document.getElementById("shopFeedback");
     const champBadgeEl = document.getElementById("champBadge");
+
+    const modeNormalBtn = document.getElementById("modeNormalBtn");
+    const modeTimedBtn = document.getElementById("modeTimedBtn");
+    const modePuristBtn = document.getElementById("modePuristBtn");
+    const modeDescEl = document.getElementById("modeDesc");
+    const modeBadgeEl = document.getElementById("modeBadge");
+    const timeLabelEl = document.getElementById("timeLabel");
+
+    const missionsListEl = document.getElementById("missionsList");
+    const missionsCounterEl = document.getElementById("missionsCounter");
 
     const menuBtn = document.getElementById("menuBtn");
     const startRecordDisplayEl = document.getElementById("startRecordDisplay");
@@ -889,7 +1262,10 @@
     const crystalBadgeEl = document.getElementById("crystalBadge");
     const shieldBadgeEl = document.getElementById("shieldBadge");
     const keyStatusBadgeEl = document.getElementById("keyStatusBadge");
+    const skillsBarEl = document.getElementById("skillsBar");
     const freezeBtn = document.getElementById("freezeBtn");
+    const furyBtn = document.getElementById("furyBtn");
+    const ghostBtn = document.getElementById("ghostBtn");
 
     const resultOverlayEl = document.getElementById("resultOverlay");
     const resultCardEl = document.getElementById("resultCard");
@@ -914,11 +1290,56 @@
     const clearRecordsBtn = document.getElementById("clearRecords");
     const dpadButtons = document.querySelectorAll(".dpad-btn");
 
-    const STORAGE_KEY = "labirinto_recordes_v6";
+    const STORAGE_KEY = "labirinto_recordes_v8";
     let isPlaying = false;
     let activeShopTab = "skins";
+    let selectedMode = "normal";
+    let selectedStartLevel = 0;
+    const lvlButtons = document.querySelectorAll(".lvl-btn");
     let modalMode = "retry";
     const confirmTimers = new Map();
+
+    const MISSIONS = [
+      {
+        id: "crystals_15",
+        title: "Caçador de Cristais",
+        desc: "Apanha 15 cristais no total",
+        target: 15,
+        reward: 8,
+        statKey: "crystalsCollected"
+      },
+      {
+        id: "fury_walls_3",
+        title: "Demolidor",
+        desc: "Parte 3 paredes com Fúria",
+        target: 3,
+        reward: 10,
+        statKey: "wallsBroken"
+      },
+      {
+        id: "fast_level_20s",
+        title: "Fuga Rápida",
+        desc: "Termina 1 nível em menos de 20s",
+        target: 1,
+        reward: 12,
+        statKey: "fastLevels"
+      }
+    ];
+
+    const MODE_INFO = {
+      normal: {
+        label: "NORMAL",
+        desc: "Campanha de 8 níveis com as tuas vantagens ativas."
+      },
+      timed: {
+        label: "RELÓGIO",
+        desc: "Tempo limite por nível! Cristais ganham segundos extra."
+      },
+      purist: {
+        label: "PURISTA",
+        desc: "Sem vantagens da loja! Dá +35 💎 extra ao zerar os 8 níveis."
+      }
+    };
 
     const SKINS = [
       {
@@ -930,6 +1351,18 @@
         shade: "#14532d",
         visor: "#facc15",
         glow: "rgba(74, 222, 128, 0.22)"
+      },
+      {
+        id: "brother_racer",
+        name: "🏎️ TURBO DO IRMÃO",
+        desc: "Especial de corridas: carro vermelho com faixa branca e rodas escuras!",
+        cost: 0,
+        specialBrother: true,
+        isCar: true,
+        body: "#ef4444",
+        shade: "#7f1d1d",
+        visor: "#f8fafc",
+        glow: "rgba(239, 68, 68, 0.30)"
       },
       {
         id: "cyber",
@@ -961,16 +1394,163 @@
         visor: "#67e8f9",
         glow: "rgba(232, 121, 249, 0.26)"
       },
+      // +8 Novas Skins
+      {
+        id: "gold_shine",
+        name: "✨ OURO BRILHANTE",
+        desc: "Brilho metálico dourado de luxo com reflexo cintilante.",
+        cost: 18,
+        shiny: true,
+        body: "#fbbf24",
+        shade: "#92400e",
+        visor: "#fef9c3",
+        glow: "rgba(251, 191, 36, 0.32)"
+      },
+      {
+        id: "diamond_shine",
+        name: "💎 DIAMANTE BRILHANTE",
+        desc: "Cristal azul-gelo polido com reflexo de luz.",
+        cost: 24,
+        shiny: true,
+        body: "#38bdf8",
+        shade: "#0369a1",
+        visor: "#ffffff",
+        glow: "rgba(56, 189, 248, 0.34)"
+      },
+      {
+        id: "ruby_flame",
+        name: "❤️ RUBI SOLAR",
+        desc: "Vermelho-rubi intenso com visor âmbar.",
+        cost: 15,
+        shiny: true,
+        body: "#f43f5e",
+        shade: "#881337",
+        visor: "#fde047",
+        glow: "rgba(244, 63, 94, 0.30)"
+      },
+      {
+        id: "sapphire_wave",
+        name: "🔷 SAFIRA REAL",
+        desc: "Azul profundo com brilho elétrico.",
+        cost: 16,
+        shiny: true,
+        body: "#3b82f6",
+        shade: "#1e3a8a",
+        visor: "#bae6fd",
+        glow: "rgba(59, 130, 246, 0.30)"
+      },
+      {
+        id: "emerald_glow",
+        name: "💚 ESMERALDA BRILHO",
+        desc: "Verde-esmeralda vibrante com núcleo luminoso.",
+        cost: 14,
+        shiny: true,
+        body: "#10b981",
+        shade: "#064e3b",
+        visor: "#a7f3d0",
+        glow: "rgba(16, 185, 129, 0.30)"
+      },
+      {
+        id: "plasma_pink",
+        name: "🌸 PLASMA ROSA",
+        desc: "Rosa choque com brilho neon para se destacar no labirinto.",
+        cost: 22,
+        shiny: true,
+        body: "#ec4899",
+        shade: "#831843",
+        visor: "#fdf2f8",
+        glow: "rgba(236, 72, 153, 0.32)"
+      },
+      {
+        id: "obsidian_steel",
+        name: "⚙️ AÇO OBSIDIANA",
+        desc: "Cinza-aço blindado com visor vermelho-laser.",
+        cost: 19,
+        shiny: true,
+        body: "#64748b",
+        shade: "#1e293b",
+        visor: "#fb7185",
+        glow: "rgba(148, 163, 184, 0.25)"
+      },
+      {
+        id: "aurora_arcade",
+        name: "🌈 AURORA ARCADE",
+        desc: "Visual especial de alta energia com reflexo arco-íris.",
+        cost: 30,
+        shiny: true,
+        body: "#8b5cf6",
+        shade: "#4c1d95",
+        visor: "#4ade80",
+        glow: "rgba(139, 92, 246, 0.34)"
+      },
       {
         id: "champion",
-        name: "CAMPEÃO ARCADE",
-        desc: "Recompensa exclusiva por zerar os 5 níveis!",
+        name: "👑 CAMPEÃO ARCADE",
+        desc: "Recompensa exclusiva por zerar os 8 níveis!",
         cost: 0,
         championOnly: true,
         body: "#fb923c",
         shade: "#7c2d12",
         visor: "#fef08a",
         glow: "rgba(251, 146, 60, 0.3)"
+      }
+    ];
+
+    // +5 Trilhas de rasto no canvas
+    const TRAILS = [
+      {
+        id: "none",
+        name: "SEM TRILHA",
+        desc: "Sem rasto atrás do jogador (padrão).",
+        cost: 0,
+        symbol: "·",
+        color: "#94a3b8",
+        style: "none"
+      },
+      {
+        id: "gold_trail",
+        name: "✨ TRILHA DOURADA",
+        desc: "Deixa estrelas/faíscas douradas nos últimos passos.",
+        cost: 10,
+        symbol: "✦",
+        color: "#facc15",
+        style: "spark"
+      },
+      {
+        id: "tire_trail",
+        name: "🏁 MARCAS DE PNEU",
+        desc: "Rasto de corrida com marcas paralelas no chão.",
+        cost: 12,
+        symbol: "═",
+        color: "#fb7185",
+        style: "tire"
+      },
+      {
+        id: "ice_trail",
+        name: "❄️ RASTO GÉLIDO",
+        desc: "Cristais de gelo azul-celeste ao longo do caminho.",
+        cost: 14,
+        symbol: "❄",
+        color: "#38bdf8",
+        style: "gem"
+      },
+      {
+        id: "neon_trail",
+        name: "⚡ RASTO NEON",
+        desc: "Pulsos de energia verde-néon atrás de ti.",
+        cost: 18,
+        symbol: "⚡",
+        color: "#4ade80",
+        style: "pulse"
+      },
+      {
+        id: "starlight_trail",
+        name: "🌟 RASTO ESTELAR",
+        desc: "Brilho violeta e dourado digno de recordes.",
+        cost: 24,
+        symbol: "★",
+        color: "#e879f9",
+        style: "star"
       }
     ];
 
@@ -990,6 +1570,13 @@
         cost: 12
       },
       {
+        id: "hourglass",
+        type: "permanent",
+        name: "AMPULHETA DO TEMPO",
+        desc: "Cada cristal descontado dá -2s no tempo (ou +2s no Relógio).",
+        cost: 14
+      },
+      {
         id: "boots",
         type: "permanent",
         name: "BOTAS SILENCIOSAS",
@@ -1007,8 +1594,22 @@
         id: "freeze",
         type: "consumable",
         name: "CONGELAR SENTINELAS",
-        desc: "Adiciona 1 carga (tecla E ou botão) que congela os inimigos por 4s.",
+        desc: "Adiciona 1 carga (tecla E ou botão) que congela inimigos por 4s.",
         cost: 5
+      },
+      {
+        id: "fury",
+        type: "consumable",
+        name: "MODO FÚRIA",
+        desc: "Adiciona 1 carga (tecla F ou botão): durante 4s podes partir 1 parede interior!",
+        cost: 6
+      },
+      {
+        id: "ghost",
+        type: "consumable",
+        name: "PASSO FANTASMA",
+        desc: "Adiciona 1 carga (tecla G ou botão): atravessas sentinelas durante 3,5s.",
+        cost: 7
       }
     ];
 
@@ -1073,6 +1674,19 @@
           playTone(1200, 0.12, "sine", 0.1, 0);
           playTone(750, 0.18, "triangle", 0.1, 0.09);
           break;
+        case "fury":
+          playTone(240, 0.09, "sawtooth", 0.12, 0);
+          playTone(360, 0.11, "sawtooth", 0.12, 0.07);
+          playTone(540, 0.15, "square", 0.11, 0.14);
+          break;
+        case "smash":
+          playTone(140, 0.11, "sawtooth", 0.13, 0);
+          playTone(95, 0.16, "square", 0.12, 0.07);
+          break;
+        case "ghost":
+          playTone(620, 0.14, "sine", 0.1, 0);
+          playTone(930, 0.18, "sine", 0.09, 0.08);
+          break;
         case "shieldHit":
           playTone(392.00, 0.1, "square", 0.09, 0);
           playTone(523.25, 0.14, "square", 0.09, 0.09);
@@ -1111,10 +1725,9 @@
     const levels = [
       // Nível 1 (10x10)
       {
+        timeLimit: 30,
         start: { x: 1, y: 1 },
-        enemies: [
-          { x: 1, y: 5, dx: 1, dy: 0 }
-        ],
+        enemies: [{ x: 1, y: 5, dx: 1, dy: 0 }],
         map: [
           [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
           [1, 0, 0, 4, 1, 0, 0, 0, 2, 1],
@@ -1130,6 +1743,7 @@
       },
       // Nível 2 (14x14)
       {
+        timeLimit: 35,
         start: { x: 1, y: 1 },
         enemies: [
           { x: 3, y: 3, dx: 1, dy: 0 },
@@ -1154,6 +1768,7 @@
       },
       // Nível 3 (16x16)
       {
+        timeLimit: 40,
         start: { x: 1, y: 1 },
         enemies: [
           { x: 3, y: 3, dx: 1, dy: 0 },
@@ -1181,6 +1796,7 @@
       },
       // Nível 4 (16x16)
       {
+        timeLimit: 45,
         start: { x: 1, y: 1 },
         enemies: [
           { x: 4, y: 3, dx: 1, dy: 0 },
@@ -1209,6 +1825,7 @@
       },
       // Nível 5 (18x18)
       {
+        timeLimit: 50,
         start: { x: 1, y: 1 },
         enemies: [
           { x: 6, y: 1, dx: -1, dy: 0, chase: true },
@@ -1237,32 +1854,164 @@
           [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1],
           [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
         ]
+      },
+      // Nível 6 — O Cofre Duplo (18x18)
+      {
+        timeLimit: 52,
+        start: { x: 1, y: 1 },
+        enemies: [
+          { x: 4, y: 5, dx: 1, dy: 0, chase: true },
+          { x: 13, y: 5, dx: -1, dy: 0, chase: true },
+          { x: 6, y: 11, dx: 1, dy: 0, chase: false },
+          { x: 12, y: 13, dx: -1, dy: 0, chase: true }
+        ],
+        map: [
+          [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          [1, 0, 0, 4, 0, 0, 0, 0, 1, 4, 0, 0, 0, 0, 4, 0, 0, 1],
+          [1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1],
+          [1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1],
+          [1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1],
+          [1, 4, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+          [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1],
+          [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1],
+          [1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1],
+          [1, 0, 1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+          [1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+          [1, 0, 0, 0, 0, 0, 1, 0, 0, 4, 0, 1, 0, 0, 0, 0, 0, 1],
+          [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1],
+          [1, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 1],
+          [1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1],
+          [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 1],
+          [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1],
+          [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        ]
+      },
+      // Nível 7 — Corredores Cruzados (18x18)
+      {
+        timeLimit: 55,
+        start: { x: 1, y: 1 },
+        enemies: [
+          { x: 5, y: 3, dx: 1, dy: 0, chase: true },
+          { x: 12, y: 4, dx: -1, dy: 0, chase: true },
+          { x: 4, y: 9, dx: 1, dy: 0, chase: false },
+          { x: 13, y: 9, dx: -1, dy: 0, chase: true },
+          { x: 8, y: 14, dx: 1, dy: 0, chase: true }
+        ],
+        map: [
+          [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          [1, 0, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 4, 0, 1],
+          [1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1],
+          [1, 0, 1, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 1],
+          [1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1],
+          [1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+          [1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1],
+          [1, 4, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 4, 0, 0, 0, 1],
+          [1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1],
+          [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1],
+          [1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+          [1, 0, 0, 4, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 1],
+          [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1],
+          [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 1, 0, 1],
+          [1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1],
+          [1, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 1],
+          [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1],
+          [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        ]
+      },
+      // Nível 8 — O Grande Labirinto (20x20)
+      {
+        timeLimit: 60,
+        start: { x: 1, y: 1 },
+        enemies: [
+          { x: 7, y: 1, dx: -1, dy: 0, chase: true },
+          { x: 14, y: 3, dx: -1, dy: 0, chase: true },
+          { x: 5, y: 8, dx: 1, dy: 0, chase: false },
+          { x: 13, y: 9, dx: -1, dy: 0, chase: true },
+          { x: 6, y: 14, dx: 1, dy: 0, chase: true },
+          { x: 14, y: 16, dx: -1, dy: 0, chase: true }
+        ],
+        map: [
+          [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          [1, 0, 0, 0, 4, 0, 0, 0, 1, 0, 0, 4, 0, 0, 0, 1, 0, 0, 4, 1],
+          [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1],
+          [1, 0, 1, 4, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1],
+          [1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1],
+          [1, 1, 1, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 4, 1, 0, 0, 0, 1],
+          [1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1],
+          [1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1],
+          [1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1],
+          [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+          [1, 4, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1],
+          [1, 0, 1, 0, 0, 0, 1, 0, 0, 4, 1, 0, 0, 0, 0, 4, 0, 1, 0, 1],
+          [1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1],
+          [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+          [1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1],
+          [1, 0, 0, 4, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 0, 1],
+          [1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1],
+          [1, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+          [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1],
+          [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        ]
       }
     ];
 
-    const tileSize = 34;
+    let tileSize = 32;
     let currentLevelIndex = 0;
     let map;
     let player;
+    let trailHistory = [];
     let enemies = [];
     let hasKey;
     let chaseActive;
     let gameOver;
     let invulnerableUntil = 0;
     let freezeUntil = 0;
+    let furyUntil = 0;
+    let furyWallBroken = false;
+    let ghostUntil = 0;
     let chaseDelayTimeout = null;
 
     let runShields = 0;
     let runFreezes = 0;
+    let runFuries = 0;
+    let runGhosts = 0;
 
     let steps = 0;
     let seconds = 0;
+    let remainingTime = 0;
     let runCrystals = 0;
     let totalSteps = 0;
     let totalSeconds = 0;
     let timerInterval = null;
     let enemyInterval = null;
     let timerStarted = false;
+
+    function selectMode(mode) {
+      selectedMode = mode;
+      modeNormalBtn.classList.toggle("active", mode === "normal");
+      modeTimedBtn.classList.toggle("active", mode === "timed");
+      modePuristBtn.classList.toggle("active", mode === "purist");
+      modeDescEl.textContent = MODE_INFO[mode].desc;
+      modeBadgeEl.textContent = MODE_INFO[mode].label;
+      renderRecordsUI();
+    }
+
+    function computeResponsiveTileSize(cols, rows) {
+      const maxWidth = Math.min(window.innerWidth * 0.94, 580);
+      const isCompactHeight = window.innerHeight < 760;
+      const reservedVertical = isCompactHeight ? 275 : 320;
+      const maxHeight = Math.max(210, window.innerHeight - reservedVertical);
+      const fit = Math.floor(Math.min(maxWidth / cols, maxHeight / rows));
+      return Math.max(16, Math.min(34, fit));
+    }
+
+    function resizeCanvasForCurrentMap() {
+      if (!map) return;
+      tileSize = computeResponsiveTileSize(map[0].length, map.length);
+      canvas.width = map[0].length * tileSize;
+      canvas.height = map.length * tileSize;
+      draw();
+    }
 
     function resetConfirmButton(btn) {
       if (!btn) return;
@@ -1308,15 +2057,26 @@
             total: parsed.total || null,
             crystals: typeof parsed.crystals === "number" ? parsed.crystals : 0,
             wins: typeof parsed.wins === "number" ? parsed.wins : 0,
-            unlockedSkins: Array.isArray(parsed.unlockedSkins) ? parsed.unlockedSkins : ["classic"],
+            unlockedSkins: Array.isArray(parsed.unlockedSkins) ? parsed.unlockedSkins : ["classic", "brother_racer"],
             equippedSkin: parsed.equippedSkin || "classic",
+            unlockedTrails: Array.isArray(parsed.unlockedTrails) ? parsed.unlockedTrails : ["none"],
+            equippedTrail: parsed.equippedTrail || "none",
             upgrades: {
               radar: Boolean(parsed.upgrades?.radar),
               magnet: Boolean(parsed.upgrades?.magnet),
+              hourglass: Boolean(parsed.upgrades?.hourglass),
               boots: Boolean(parsed.upgrades?.boots),
               shields: typeof parsed.upgrades?.shields === "number" ? parsed.upgrades.shields : 0,
-              freezes: typeof parsed.upgrades?.freezes === "number" ? parsed.upgrades.freezes : 0
-            }
+              freezes: typeof parsed.upgrades?.freezes === "number" ? parsed.upgrades.freezes : 0,
+              furies: typeof parsed.upgrades?.furies === "number" ? parsed.upgrades.furies : 0,
+              ghosts: typeof parsed.upgrades?.ghosts === "number" ? parsed.upgrades.ghosts : 0
+            },
+            missionStats: {
+              crystalsCollected: typeof parsed.missionStats?.crystalsCollected === "number" ? parsed.missionStats.crystalsCollected : 0,
+              wallsBroken: typeof parsed.missionStats?.wallsBroken === "number" ? parsed.missionStats.wallsBroken : 0,
+              fastLevels: typeof parsed.missionStats?.fastLevels === "number" ? parsed.missionStats.fastLevels : 0
+            },
+            claimedMissions: Array.isArray(parsed.claimedMissions) ? parsed.claimedMissions : []
           };
         }
       } catch (e) {}
@@ -1325,9 +2085,26 @@
         total: null,
         crystals: 0,
         wins: 0,
-        unlockedSkins: ["classic"],
+        unlockedSkins: ["classic", "brother_racer"],
         equippedSkin: "classic",
-        upgrades: { radar: false, magnet: false, boots: false, shields: 0, freezes: 0 }
+        unlockedTrails: ["none"],
+        equippedTrail: "none",
+        upgrades: {
+          radar: false,
+          magnet: false,
+          hourglass: false,
+          boots: false,
+          shields: 0,
+          freezes: 0,
+          furies: 0,
+          ghosts: 0
+        },
+        missionStats: {
+          crystalsCollected: 0,
+          wallsBroken: 0,
+          fastLevels: 0
+        },
+        claimedMissions: []
       };
     }
 
@@ -1342,6 +2119,11 @@
       return SKINS.find(s => s.id === data.equippedSkin) || SKINS[0];
     }
 
+    function getActiveTrail() {
+      const data = getSavedData();
+      return TRAILS.find(t => t.id === data.equippedTrail) || TRAILS[0];
+    }
+
     function addCrystalToWallet(amount = 1) {
       const data = getSavedData();
       data.crystals = Math.max(0, (data.crystals || 0) + amount);
@@ -1349,9 +2131,66 @@
       renderRecordsUI();
     }
 
+    function checkAndClaimMissions() {
+      const data = getSavedData();
+      let newlyClaimed = [];
+
+      for (const m of MISSIONS) {
+        if (data.claimedMissions.includes(m.id)) continue;
+        const currentVal = data.missionStats[m.statKey] || 0;
+        if (currentVal >= m.target) {
+          data.claimedMissions.push(m.id);
+          data.crystals = (data.crystals || 0) + m.reward;
+          newlyClaimed.push(m);
+        }
+      }
+
+      if (newlyClaimed.length > 0) {
+        saveData(data);
+        renderRecordsUI();
+      }
+      return newlyClaimed;
+    }
+
+    function recordMissionProgress(statKey, amount = 1) {
+      const data = getSavedData();
+      data.missionStats[statKey] = (data.missionStats[statKey] || 0) + amount;
+      saveData(data);
+      return checkAndClaimMissions();
+    }
+
+    function renderMissionsUI() {
+      const data = getSavedData();
+      missionsListEl.innerHTML = "";
+      let doneCount = 0;
+
+      for (const m of MISSIONS) {
+        const isDone = data.claimedMissions.includes(m.id);
+        if (isDone) doneCount++;
+        const cur = Math.min(m.target, data.missionStats[m.statKey] || 0);
+
+        const row = document.createElement("div");
+        row.className = "mission-row" + (isDone ? " done" : "");
+
+        const label = document.createElement("span");
+        label.textContent = `${m.title} (${cur}/${m.target}) — ${m.desc}`;
+
+        const reward = document.createElement("span");
+        reward.className = "mission-reward";
+        reward.textContent = isDone ? "FEITA ✓" : `+${m.reward} 💎`;
+
+        row.appendChild(label);
+        row.appendChild(reward);
+        missionsListEl.appendChild(row);
+      }
+
+      missionsCounterEl.textContent = `${doneCount} / ${MISSIONS.length}`;
+    }
+
     function updateLevelRecord(levelIdx, time, stepCount) {
       const data = getSavedData();
-      const current = data.levels[levelIdx] || { bestTime: null, bestSteps: null };
+      const key = `${selectedMode}_${levelIdx}`;
+      const current = data.levels[key] || { bestTime: null, bestSteps: null };
       let newRecord = false;
 
       if (current.bestTime === null || time < current.bestTime) {
@@ -1363,7 +2202,7 @@
         newRecord = true;
       }
 
-      data.levels[levelIdx] = current;
+      data.levels[key] = current;
       saveData(data);
       return newRecord;
     }
@@ -1390,17 +2229,19 @@
     function awardFullGameReward() {
       const data = getSavedData();
       data.wins = (data.wins || 0) + 1;
-      data.crystals = (data.crystals || 0) + 10;
+      const bonus = selectedMode === "purist" ? 35 : 10;
+      data.crystals = (data.crystals || 0) + bonus;
       if (!data.unlockedSkins.includes("champion")) {
         data.unlockedSkins.push("champion");
       }
       saveData(data);
       renderRecordsUI();
+      return bonus;
     }
 
     function renderRecordsUI() {
       const data = getSavedData();
-      const lvlRec = data.levels[currentLevelIndex];
+      const lvlRec = data.levels[`${selectedMode}_${currentLevelIndex}`];
       const totRec = data.total;
       const totalLevels = levels.length;
 
@@ -1430,33 +2271,88 @@
         totalRecordDisplayEl.innerHTML = text;
         startRecordDisplayEl.innerHTML = text;
       }
+
+      renderMissionsUI();
+    }
+
+    function updateTimeDisplay() {
+      if (selectedMode === "timed") {
+        timeLabelEl.textContent = "RESTANTE";
+        timeDisplayEl.textContent = `${remainingTime}s`;
+        timeDisplayEl.classList.toggle("urgent", remainingTime <= 8);
+      } else {
+        timeLabelEl.textContent = "TEMPO";
+        timeDisplayEl.textContent = `${seconds}s`;
+        timeDisplayEl.classList.remove("urgent");
+      }
     }
 
     function updateConsumableBadges() {
-      if (runShields > 0) {
+      if (selectedMode !== "purist" && runShields > 0) {
         shieldBadgeEl.textContent = `🛡️ x${runShields}`;
         shieldBadgeEl.classList.remove("hidden");
       } else {
         shieldBadgeEl.classList.add("hidden");
       }
 
+      if (selectedMode === "purist") {
+        skillsBarEl.classList.add("hidden");
+        return;
+      }
+
       const data = getSavedData();
-      if (data.upgrades.freezes > 0 || runFreezes > 0) {
+      const showFreeze = data.upgrades.freezes > 0 || runFreezes > 0;
+      const showFury = data.upgrades.furies > 0 || runFuries > 0;
+      const showGhost = data.upgrades.ghosts > 0 || runGhosts > 0;
+
+      if (showFreeze || showFury || showGhost) {
+        skillsBarEl.classList.remove("hidden");
+      } else {
+        skillsBarEl.classList.add("hidden");
+      }
+
+      if (showFreeze) {
         freezeBtn.classList.remove("hidden");
         freezeBtn.textContent = `❄️ Congelar (${runFreezes})`;
         freezeBtn.disabled = runFreezes <= 0 || gameOver || !isPlaying;
       } else {
         freezeBtn.classList.add("hidden");
       }
+
+      if (showFury) {
+        furyBtn.classList.remove("hidden");
+        furyBtn.textContent = `🔥 Fúria (${runFuries})`;
+        furyBtn.disabled = runFuries <= 0 || gameOver || !isPlaying;
+      } else {
+        furyBtn.classList.add("hidden");
+      }
+
+      if (showGhost) {
+        ghostBtn.classList.remove("hidden");
+        ghostBtn.textContent = `👻 Fantasma (${runGhosts})`;
+        ghostBtn.disabled = runGhosts <= 0 || gameOver || !isPlaying;
+      } else {
+        ghostBtn.classList.add("hidden");
+      }
     }
 
     function updateChaseVisuals() {
-      const isFrozen = Date.now() < freezeUntil;
+      const now = Date.now();
+      const isFrozen = now < freezeUntil;
+      const isFury = now < furyUntil;
+
       canvas.classList.toggle("frozen-mode", isFrozen);
-      canvas.classList.toggle("chase-mode", !isFrozen && chaseActive);
+      canvas.classList.toggle("fury-mode", !isFrozen && isFury);
+      canvas.classList.toggle("chase-mode", !isFrozen && !isFury && chaseActive);
 
       if (hasKey) {
-        keyStatusBadgeEl.textContent = isFrozen ? "CONGELADO!" : (chaseActive ? "ALERTA!" : "CHAVE: SIM");
+        if (isFury) {
+          keyStatusBadgeEl.textContent = "FÚRIA!";
+        } else if (isFrozen) {
+          keyStatusBadgeEl.textContent = "CONGELADO!";
+        } else {
+          keyStatusBadgeEl.textContent = chaseActive ? "ALERTA!" : "CHAVE: SIM";
+        }
         keyStatusBadgeEl.classList.add("has-key");
       } else {
         keyStatusBadgeEl.textContent = "CHAVE: NÃO";
@@ -1509,12 +2405,41 @@
       timerStarted = false;
     }
 
+    function handleTimeOut() {
+      gameOver = true;
+      stopLoops();
+      updateConsumableBadges();
+      playSound("lose");
+      statusEl.classList.remove("bonus-text", "fury-text");
+      statusEl.classList.add("danger-text");
+      statusEl.textContent = "O tempo acabou neste nível!";
+      draw();
+
+      showResultModal({
+        type: "lose",
+        title: "TEMPO ESGOTADO",
+        summary: `Acabou o tempo no <strong>Nível ${currentLevelIndex + 1}</strong> em <strong>${steps} passos</strong>.`,
+        isNewRecord: false,
+        primaryLabel: "REPETIR",
+        mode: "retry"
+      });
+    }
+
     function startTimer() {
       if (timerStarted) return;
       timerStarted = true;
       timerInterval = setInterval(() => {
         seconds++;
-        timeDisplayEl.textContent = `${seconds}s`;
+        if (selectedMode === "timed") {
+          remainingTime = Math.max(0, remainingTime - 1);
+          updateTimeDisplay();
+          if (remainingTime <= 0) {
+            handleTimeOut();
+            return;
+          }
+        } else {
+          updateTimeDisplay();
+        }
         updateChaseVisuals();
       }, 1000);
     }
@@ -1597,30 +2522,57 @@
     }
 
     function triggerFreeze() {
-      if (!isPlaying || gameOver || runFreezes <= 0) return;
+      if (!isPlaying || gameOver || selectedMode === "purist" || runFreezes <= 0) return;
       runFreezes--;
       freezeUntil = Date.now() + 4000;
       updateConsumableBadges();
       updateChaseVisuals();
       playSound("freeze");
-      statusEl.classList.remove("danger-text");
+      statusEl.classList.remove("danger-text", "fury-text");
       statusEl.classList.add("bonus-text");
       statusEl.textContent = "Sentinelas congelados por 4 segundos!";
       draw();
     }
 
+    function triggerFury() {
+      if (!isPlaying || gameOver || selectedMode === "purist" || runFuries <= 0) return;
+      runFuries--;
+      furyUntil = Date.now() + 4000;
+      furyWallBroken = false;
+      updateConsumableBadges();
+      updateChaseVisuals();
+      playSound("fury");
+      statusEl.classList.remove("danger-text", "fury-text");
+      statusEl.classList.add("fury-text");
+      statusEl.textContent = "MODO FÚRIA (4s): podes partir 1 parede interior!";
+      draw();
+    }
+
+    function triggerGhost() {
+      if (!isPlaying || gameOver || selectedMode === "purist" || runGhosts <= 0) return;
+      runGhosts--;
+      ghostUntil = Date.now() + 3500;
+      updateConsumableBadges();
+      playSound("ghost");
+      statusEl.classList.remove("danger-text", "fury-text");
+      statusEl.classList.add("bonus-text");
+      statusEl.textContent = "PASSO FANTASMA (3,5s): atravessa sentinelas sem dano!";
+      draw();
+    }
+
     function checkEnemyCollision() {
       if (!isPlaying || gameOver) return;
-      if (Date.now() < invulnerableUntil) return;
+      const now = Date.now();
+      if (now < invulnerableUntil || (selectedMode !== "purist" && now < ghostUntil)) return;
 
       const hit = enemies.some(e => e.x === player.x && e.y === player.y);
       if (hit) {
-        if (runShields > 0) {
+        if (selectedMode !== "purist" && runShields > 0) {
           runShields--;
           invulnerableUntil = Date.now() + 1400;
           updateConsumableBadges();
           playSound("shieldHit");
-          statusEl.classList.remove("danger-text");
+          statusEl.classList.remove("danger-text", "fury-text");
           statusEl.classList.add("bonus-text");
           statusEl.textContent = "Escudo ativado! Sobreviveste ao impacto!";
           draw();
@@ -1631,7 +2583,7 @@
         stopLoops();
         updateConsumableBadges();
         playSound("lose");
-        statusEl.classList.remove("bonus-text");
+        statusEl.classList.remove("bonus-text", "fury-text");
         statusEl.classList.add("danger-text");
         statusEl.textContent = chaseActive
           ? "Apanhado durante a perseguição!"
@@ -1650,32 +2602,37 @@
     }
 
     function getLevelIntroText(index) {
+      const data = getSavedData();
+      const hasHourglass = selectedMode !== "purist" && data.upgrades.hourglass;
+      const timeBonus = hasHourglass ? "2s" : "1s";
+      if (selectedMode === "timed") {
+        return `Nível ${index + 1} (${levels[index].timeLimit}s): cristais dão +${timeBonus} extra!`;
+      }
       switch (index) {
         case 0:
-          return "Nível 1: Apanha cristais (-1s), pega a chave e foge!";
-        case 1:
-          return "Nível 2: 2 sentinelas e mais corredores!";
-        case 2:
-          return "Nível 3: Becos sem saída e 3 sentinelas!";
-        case 3:
-          return "Nível 4: A Encruzilhada — 4 sentinelas e 6 cristais!";
-        case 4:
-          return "Nível 5: Desafio Final — 5 sentinelas no maior labirinto!";
+          return `Nível 1: Apanha cristais (-${timeBonus}), pega a chave e foge!`;
+        case 5:
+          return "Nível 6 — O Cofre Duplo: escolhe a rota com mais cristais!";
+        case 6:
+          return "Nível 7 — Corredores Cruzados: 5 sentinelas em patrulha!";
+        case 7:
+          return "Nível 8 — O Grande Labirinto: mapa 20x20 e 6 sentinelas!";
         default:
-          return "Apanha cristais (-1s), pega a chave e foge!";
+          return `Nível ${index + 1}: apanha cristais (-${timeBonus}), pega a chave e foge!`;
       }
     }
 
     function updateStatsUI() {
       levelDisplayEl.textContent = `${currentLevelIndex + 1} / ${levels.length}`;
-      timeDisplayEl.textContent = `${seconds}s`;
       stepsDisplayEl.textContent = `${steps}`;
+      modeBadgeEl.textContent = MODE_INFO[selectedMode].label;
+      updateTimeDisplay();
       updateConsumableBadges();
       updateChaseVisuals();
       renderRecordsUI();
     }
 
-    function loadLevel(index) {
+    function loadLevel(index, resetRunStats = false) {
       stopLoops();
       hideResultModal();
       resetAllConfirmButtons();
@@ -1683,30 +2640,43 @@
 
       const data = getSavedData();
 
-      if (index === 0) {
+      if (resetRunStats || index === selectedStartLevel) {
         totalSteps = 0;
         totalSeconds = 0;
         runCrystals = 0;
-        runShields = data.upgrades.shields || 0;
-        runFreezes = data.upgrades.freezes || 0;
+        if (selectedMode !== "purist") {
+          runShields = data.upgrades.shields || 0;
+          runFreezes = data.upgrades.freezes || 0;
+          runFuries = data.upgrades.furies || 0;
+          runGhosts = data.upgrades.ghosts || 0;
+        } else {
+          runShields = 0;
+          runFreezes = 0;
+          runFuries = 0;
+          runGhosts = 0;
+        }
       }
 
       const levelData = levels[currentLevelIndex];
       map = levelData.map.map(row => [...row]);
-      player = { ...levelData.start };
+      player = { ...levelData.start, dirX: 1, dirY: 0 };
+      trailHistory = [];
       enemies = levelData.enemies.map(e => ({ ...e }));
       hasKey = false;
       chaseActive = false;
       gameOver = false;
       invulnerableUntil = 0;
       freezeUntil = 0;
+      furyUntil = 0;
+      furyWallBroken = false;
+      ghostUntil = 0;
       steps = 0;
       seconds = 0;
+      remainingTime = levelData.timeLimit || 35;
 
-      canvas.width = map[0].length * tileSize;
-      canvas.height = map.length * tileSize;
+      resizeCanvasForCurrentMap();
 
-      statusEl.classList.remove("danger-text", "bonus-text");
+      statusEl.classList.remove("danger-text", "bonus-text", "fury-text");
       updateStatsUI();
       statusEl.textContent = getLevelIntroText(currentLevelIndex);
       draw();
@@ -1728,6 +2698,7 @@
       activeShopTab = tab;
       shopFeedbackEl.textContent = "";
       tabSkinsBtn.classList.toggle("active", tab === "skins");
+      tabTrailsBtn.classList.toggle("active", tab === "trails");
       tabUpgradesBtn.classList.toggle("active", tab === "upgrades");
       renderShopItems();
       startScreenEl.classList.add("hidden");
@@ -1742,11 +2713,11 @@
 
       if (activeShopTab === "skins") {
         for (const skin of SKINS) {
-          const isUnlocked = data.unlockedSkins.includes(skin.id);
+          const isUnlocked = data.unlockedSkins.includes(skin.id) || skin.specialBrother;
           const isEquipped = data.equippedSkin === skin.id;
 
           const row = document.createElement("div");
-          row.className = "shop-item";
+          row.className = "shop-item" + (skin.specialBrother ? " special-item" : "");
 
           const info = document.createElement("div");
           info.className = "shop-item-info";
@@ -1789,7 +2760,7 @@
               renderShopItems();
             });
           } else if (skin.championOnly) {
-            btn.textContent = "ZERA 5 NÍVEIS";
+            btn.textContent = "ZERA 8 NÍVEIS";
             btn.classList.add("locked-champ");
             btn.disabled = true;
           } else {
@@ -1804,6 +2775,75 @@
               saveData(latest);
               playSound("buy");
               shopFeedbackEl.textContent = `Compraste e equipaste ${skin.name}!`;
+              renderRecordsUI();
+              renderShopItems();
+            });
+          }
+
+          row.appendChild(info);
+          row.appendChild(btn);
+          shopListEl.appendChild(row);
+        }
+      } else if (activeShopTab === "trails") {
+        for (const trail of TRAILS) {
+          const isUnlocked = data.unlockedTrails.includes(trail.id);
+          const isEquipped = data.equippedTrail === trail.id;
+
+          const row = document.createElement("div");
+          row.className = "shop-item";
+
+          const info = document.createElement("div");
+          info.className = "shop-item-info";
+
+          const swatch = document.createElement("div");
+          swatch.className = "trail-swatch";
+          swatch.style.color = trail.color;
+          swatch.textContent = trail.symbol;
+
+          const textWrap = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "shop-item-title";
+          title.textContent = trail.name;
+
+          const desc = document.createElement("div");
+          desc.className = "shop-item-desc";
+          desc.textContent = trail.desc;
+
+          textWrap.appendChild(title);
+          textWrap.appendChild(desc);
+          info.appendChild(swatch);
+          info.appendChild(textWrap);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "shop-action-btn";
+
+          if (isEquipped) {
+            btn.textContent = "EQUIPADA";
+            btn.classList.add("equipped");
+            btn.disabled = true;
+          } else if (isUnlocked) {
+            btn.textContent = "EQUIPAR";
+            btn.addEventListener("click", () => {
+              const latest = getSavedData();
+              latest.equippedTrail = trail.id;
+              saveData(latest);
+              playSound("buy");
+              shopFeedbackEl.textContent = `${trail.name} equipada!`;
+              renderShopItems();
+            });
+          } else {
+            btn.textContent = `${trail.cost} 💎`;
+            btn.disabled = data.crystals < trail.cost;
+            btn.addEventListener("click", () => {
+              const latest = getSavedData();
+              if (latest.crystals < trail.cost) return;
+              latest.crystals -= trail.cost;
+              latest.unlockedTrails.push(trail.id);
+              latest.equippedTrail = trail.id;
+              saveData(latest);
+              playSound("buy");
+              shopFeedbackEl.textContent = `Compraste e equipaste ${trail.name}!`;
               renderRecordsUI();
               renderShopItems();
             });
@@ -1828,6 +2868,10 @@
             title.textContent = `${upg.name} (Guardados: ${data.upgrades.shields})`;
           } else if (upg.id === "freeze") {
             title.textContent = `${upg.name} (Guardados: ${data.upgrades.freezes})`;
+          } else if (upg.id === "fury") {
+            title.textContent = `${upg.name} (Guardados: ${data.upgrades.furies})`;
+          } else if (upg.id === "ghost") {
+            title.textContent = `${upg.name} (Guardados: ${data.upgrades.ghosts})`;
           } else {
             title.textContent = upg.name;
           }
@@ -1862,6 +2906,10 @@
                 latest.upgrades.shields = (latest.upgrades.shields || 0) + 1;
               } else if (upg.id === "freeze") {
                 latest.upgrades.freezes = (latest.upgrades.freezes || 0) + 1;
+              } else if (upg.id === "fury") {
+                latest.upgrades.furies = (latest.upgrades.furies || 0) + 1;
+              } else if (upg.id === "ghost") {
+                latest.upgrades.ghosts = (latest.upgrades.ghosts || 0) + 1;
               }
               saveData(latest);
               playSound("buy");
@@ -1883,7 +2931,7 @@
       shopScreenEl.classList.add("hidden");
       gameScreenEl.classList.remove("hidden");
       isPlaying = true;
-      loadLevel(0);
+      loadLevel(selectedStartLevel, true);
       playSound("step");
     }
 
@@ -1896,8 +2944,9 @@
       ctx.lineWidth = 1.5;
       ctx.strokeRect(px + 2, py + 2, tileSize - 4, tileSize - 4);
 
+      const inset = Math.max(4, Math.floor(tileSize * 0.18));
       ctx.fillStyle = isFrozen ? "#0c4a6e" : (chaseActive ? "#881337" : "#581c87");
-      ctx.fillRect(px + 6, py + 6, tileSize - 12, tileSize - 12);
+      ctx.fillRect(px + inset, py + inset, tileSize - inset * 2, tileSize - inset * 2);
     }
 
     function drawFloor(px, py) {
@@ -1906,32 +2955,69 @@
       ctx.fillRect(px, py, tileSize, tileSize);
 
       ctx.fillStyle = isFrozen ? "#0c2d48" : (chaseActive ? "#3b0d1b" : "#24193d");
-      ctx.fillRect(px + tileSize / 2 - 1, py + tileSize / 2 - 1, 3, 3);
+      ctx.fillRect(px + tileSize / 2 - 1, py + tileSize / 2 - 1, 2, 2);
+    }
+
+    function drawTrail() {
+      const trail = getActiveTrail();
+      if (!trail || trail.style === "none" || trailHistory.length === 0) return;
+
+      const total = trailHistory.length;
+      trailHistory.forEach((pt, idx) => {
+        const ratio = (idx + 1) / total;
+        const cx = pt.x * tileSize + tileSize / 2;
+        const cy = pt.y * tileSize + tileSize / 2;
+        const r = Math.max(3, tileSize * 0.14 * ratio);
+
+        ctx.save();
+        ctx.globalAlpha = 0.22 + ratio * 0.45;
+        ctx.fillStyle = trail.color;
+        ctx.strokeStyle = trail.color;
+
+        if (trail.style === "tire") {
+          ctx.fillRect(cx - tileSize * 0.22, cy - r * 0.7, tileSize * 0.44, Math.max(2, r * 0.5));
+          ctx.fillRect(cx - tileSize * 0.22, cy + r * 0.2, tileSize * 0.44, Math.max(2, r * 0.5));
+        } else if (trail.style === "gem") {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - r);
+          ctx.lineTo(cx + r * 0.8, cy);
+          ctx.lineTo(cx, cy + r);
+          ctx.lineTo(cx - r * 0.8, cy);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
     }
 
     function drawCrystal(px, py) {
       const cx = px + tileSize / 2;
       const cy = py + tileSize / 2;
+      const r = Math.max(5, tileSize * 0.27);
 
       ctx.save();
       ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
-      ctx.fillRect(px + 6, py + 6, tileSize - 12, tileSize - 12);
+      ctx.fillRect(px + 4, py + 4, tileSize - 8, tileSize - 8);
 
       ctx.fillStyle = "#38bdf8";
       ctx.beginPath();
-      ctx.moveTo(cx, cy - 9);
-      ctx.lineTo(cx + 7, cy);
-      ctx.lineTo(cx, cy + 9);
-      ctx.lineTo(cx - 7, cy);
+      ctx.moveTo(cx, cy - r);
+      ctx.lineTo(cx + r * 0.78, cy);
+      ctx.lineTo(cx, cy + r);
+      ctx.lineTo(cx - r * 0.78, cy);
       ctx.closePath();
       ctx.fill();
 
       ctx.fillStyle = "#bae6fd";
       ctx.beginPath();
-      ctx.moveTo(cx, cy - 6);
-      ctx.lineTo(cx + 3, cy - 1);
-      ctx.lineTo(cx, cy + 2);
-      ctx.lineTo(cx - 3, cy - 1);
+      ctx.moveTo(cx, cy - r * 0.65);
+      ctx.lineTo(cx + r * 0.35, cy - r * 0.1);
+      ctx.lineTo(cx, cy + r * 0.25);
+      ctx.lineTo(cx - r * 0.35, cy - r * 0.1);
       ctx.closePath();
       ctx.fill();
       ctx.restore();
@@ -1940,24 +3026,25 @@
     function drawKey(px, py) {
       const cx = px + tileSize / 2;
       const cy = py + tileSize / 2;
+      const s = tileSize / 34;
 
       ctx.save();
       ctx.fillStyle = "rgba(250, 204, 21, 0.22)";
-      ctx.fillRect(px + 4, py + 4, tileSize - 8, tileSize - 8);
+      ctx.fillRect(px + 3, py + 3, tileSize - 6, tileSize - 6);
 
       ctx.strokeStyle = "#facc15";
-      ctx.lineWidth = 3;
-      ctx.strokeRect(cx - 10, cy - 5, 8, 10);
+      ctx.lineWidth = Math.max(2, 2.5 * s);
+      ctx.strokeRect(cx - 9 * s, cy - 4.5 * s, 7 * s, 9 * s);
 
       ctx.fillStyle = "#facc15";
-      ctx.fillRect(cx - 2, cy - 1.5, 11, 3);
-      ctx.fillRect(cx + 3, cy + 1.5, 2.5, 4);
-      ctx.fillRect(cx + 7, cy + 1.5, 2.5, 3);
+      ctx.fillRect(cx - 2 * s, cy - 1.5 * s, 10 * s, 3 * s);
+      ctx.fillRect(cx + 3 * s, cy + 1.5 * s, 2.5 * s, 3.5 * s);
+      ctx.fillRect(cx + 6.5 * s, cy + 1.5 * s, 2.5 * s, 2.5 * s);
       ctx.restore();
     }
 
     function drawDoor(px, py, unlocked) {
-      const pad = 5;
+      const pad = Math.max(3, Math.floor(tileSize * 0.14));
       const w = tileSize - pad * 2;
       const h = tileSize - pad * 2;
 
@@ -1966,19 +3053,20 @@
       ctx.fillRect(px + pad, py + pad, w, h);
 
       ctx.fillStyle = unlocked ? "#4ade80" : "#18181b";
-      ctx.fillRect(px + pad + 3, py + pad + 3, w - 6, h - 6);
+      ctx.fillRect(px + pad + 2, py + pad + 2, w - 4, h - 4);
 
       if (!unlocked) {
         ctx.fillStyle = "#a1a1aa";
-        ctx.fillRect(px + tileSize / 2 - 2, py + tileSize / 2 - 3, 4, 6);
+        ctx.fillRect(px + tileSize / 2 - 2, py + tileSize / 2 - 2, 4, 5);
       } else {
         ctx.fillStyle = "#052e16";
-        ctx.fillRect(px + tileSize / 2 - 3, py + tileSize / 2 - 3, 6, 6);
+        ctx.fillRect(px + tileSize / 2 - 2, py + tileSize / 2 - 2, 5, 5);
       }
       ctx.restore();
     }
 
     function drawRadarLine() {
+      if (selectedMode === "purist") return;
       const data = getSavedData();
       if (!data.upgrades.radar || hasKey) return;
 
@@ -2013,7 +3101,7 @@
     function drawEnemy(enemy) {
       const px = enemy.x * tileSize;
       const py = enemy.y * tileSize;
-      const pad = 5;
+      const pad = Math.max(3, Math.floor(tileSize * 0.14));
       const size = tileSize - pad * 2;
       const isFrozen = Date.now() < freezeUntil;
       const isChasing = !isFrozen && chaseActive && (enemy.chase !== false);
@@ -2029,13 +3117,14 @@
         ctx.fillStyle = isChasing ? "#ff1e56" : "#f43f5e";
         ctx.fillRect(px + pad, py + pad, size, size);
         ctx.fillStyle = "#881337";
-        ctx.fillRect(px + pad, py + tileSize - pad - 4, size, 4);
+        ctx.fillRect(px + pad, py + tileSize - pad - 3, size, 3);
       }
 
       const eyeY = py + tileSize * 0.38;
+      const eyeSize = Math.max(2, Math.floor(tileSize * 0.12));
       ctx.fillStyle = isFrozen ? "#e0f2fe" : (isChasing ? "#facc15" : "#fff1f2");
-      ctx.fillRect(px + tileSize * 0.28, eyeY, 4, 4);
-      ctx.fillRect(px + tileSize * 0.60, eyeY, 4, 4);
+      ctx.fillRect(px + tileSize * 0.28, eyeY, eyeSize, eyeSize);
+      ctx.fillRect(px + tileSize * 0.60, eyeY, eyeSize, eyeSize);
       ctx.restore();
     }
 
@@ -2043,26 +3132,65 @@
       const skin = getActiveSkin();
       const px = player.x * tileSize;
       const py = player.y * tileSize;
-      const pad = 5;
+      const pad = Math.max(3, Math.floor(tileSize * 0.14));
       const size = tileSize - pad * 2;
+      const now = Date.now();
+      const isFury = selectedMode !== "purist" && now < furyUntil;
+      const isGhost = selectedMode !== "purist" && now < ghostUntil;
 
       ctx.save();
-      ctx.fillStyle = skin.glow;
+      if (isGhost) {
+        ctx.globalAlpha = 0.52;
+      }
+
+      ctx.fillStyle = isFury ? "rgba(249, 115, 22, 0.38)" : skin.glow;
       ctx.fillRect(px + 2, py + 2, tileSize - 4, tileSize - 4);
 
-      ctx.fillStyle = skin.body;
-      ctx.fillRect(px + pad, py + pad, size, size);
+      if (skin.isCar && !isFury) {
+        // Desenho especial de carro de corridas para o irmão
+        const wheelW = Math.max(3, Math.floor(size * 0.22));
+        const wheelH = Math.max(4, Math.floor(size * 0.24));
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(px + pad - 1, py + pad + 1, wheelW, wheelH);
+        ctx.fillRect(px + pad + size - wheelW + 1, py + pad + 1, wheelW, wheelH);
+        ctx.fillRect(px + pad - 1, py + pad + size - wheelH - 1, wheelW, wheelH);
+        ctx.fillRect(px + pad + size - wheelW + 1, py + pad + size - wheelH - 1, wheelW, wheelH);
 
-      ctx.fillStyle = skin.shade;
-      ctx.fillRect(px + pad, py + tileSize - pad - 3, size, 3);
+        ctx.fillStyle = skin.body;
+        ctx.fillRect(px + pad + 1, py + pad, size - 2, size);
 
-      ctx.fillStyle = skin.visor;
-      ctx.fillRect(px + pad + 3, py + pad + 5, size - 6, 5);
+        // Faixa central de corrida
+        ctx.fillStyle = skin.visor;
+        ctx.fillRect(px + pad + Math.floor(size * 0.42), py + pad, Math.max(2, Math.floor(size * 0.16)), size);
 
-      if (runShields > 0) {
+        // Para-brisas
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(px + pad + 3, py + pad + Math.floor(size * 0.24), size - 6, Math.max(3, Math.floor(size * 0.22)));
+      } else {
+        ctx.fillStyle = isFury ? "#f97316" : skin.body;
+        ctx.fillRect(px + pad, py + pad, size, size);
+
+        ctx.fillStyle = isFury ? "#9a3412" : skin.shade;
+        ctx.fillRect(px + pad, py + tileSize - pad - 3, size, 3);
+
+        ctx.fillStyle = isFury ? "#fef08a" : skin.visor;
+        ctx.fillRect(px + pad + 2, py + pad + Math.max(3, Math.floor(size * 0.2)), size - 4, Math.max(3, Math.floor(size * 0.22)));
+
+        if (skin.shiny && !isFury) {
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(px + pad + 1, py + pad + 1, size - 2, size - 2);
+        }
+      }
+
+      if (isFury) {
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(px + 2, py + 2, tileSize - 4, tileSize - 4);
+      } else if (selectedMode !== "purist" && runShields > 0) {
         ctx.strokeStyle = "#4ade80";
         ctx.lineWidth = 2;
-        ctx.strokeRect(px + 3, py + 3, tileSize - 6, tileSize - 6);
+        ctx.strokeRect(px + 2, py + 2, tileSize - 4, tileSize - 4);
       }
       ctx.restore();
     }
@@ -2091,6 +3219,7 @@
         }
       }
 
+      drawTrail();
       drawRadarLine();
 
       for (const enemy of enemies) {
@@ -2101,14 +3230,23 @@
     }
 
     function collectCrystalAt(cx, cy) {
+      const data = getSavedData();
+      const bonusSeconds = (selectedMode !== "purist" && data.upgrades.hourglass) ? 2 : 1;
       map[cy][cx] = 0;
       runCrystals++;
       addCrystalToWallet(1);
-      seconds = Math.max(0, seconds - 1);
-      timeDisplayEl.textContent = `${seconds}s`;
+      recordMissionProgress("crystalsCollected", 1);
+      if (selectedMode === "timed") {
+        remainingTime += bonusSeconds;
+      } else {
+        seconds = Math.max(0, seconds - bonusSeconds);
+      }
+      updateTimeDisplay();
+      return bonusSeconds;
     }
 
     function applyCrystalMagnet() {
+      if (selectedMode === "purist") return false;
       const data = getSavedData();
       if (!data.upgrades.magnet) return false;
 
@@ -2136,57 +3274,83 @@
       updateChaseVisuals();
       startEnemies();
       playSound("keyAlarm");
-      statusEl.classList.remove("bonus-text");
+      statusEl.classList.remove("bonus-text", "fury-text");
       statusEl.classList.add("danger-text");
       statusEl.textContent = "ALERTA! Os sentinelas estão a perseguir-te! Corre para a saída!";
       draw();
     }
 
-    function movePlayer(dx, dy) {
-      if (!isPlaying || gameOver) return;
-
+    function stepSingleTile(dx, dy, allowWallSmash) {
       const nextX = player.x + dx;
       const nextY = player.y + dy;
+      const rows = map.length;
+      const cols = map[0].length;
       const targetCell = map[nextY]?.[nextX];
 
-      if (targetCell === undefined || targetCell === 1) {
-        return;
+      if (targetCell === undefined) {
+        return "blocked";
+      }
+
+      if (targetCell === 1) {
+        const isInteriorWall = nextX > 0 && nextX < cols - 1 && nextY > 0 && nextY < rows - 1;
+        if (allowWallSmash && isInteriorWall && !furyWallBroken) {
+          furyWallBroken = true;
+          map[nextY][nextX] = 0;
+          recordMissionProgress("wallsBroken", 1);
+          playSound("smash");
+          statusEl.classList.remove("danger-text", "bonus-text");
+          statusEl.classList.add("fury-text");
+          statusEl.textContent = "Parede destruída pela Fúria!";
+        } else {
+          return "blocked";
+        }
       }
 
       if (targetCell === 3 && !hasKey) {
         playSound("locked");
-        statusEl.classList.remove("bonus-text");
+        statusEl.classList.remove("bonus-text", "fury-text");
         statusEl.textContent = "Porta trancada! Apanha primeiro a chave dourada.";
-        return;
+        return "locked";
       }
 
       startTimer();
+      trailHistory.push({ x: player.x, y: player.y });
+      if (trailHistory.length > 7) {
+        trailHistory.shift();
+      }
+
       steps++;
       stepsDisplayEl.textContent = `${steps}`;
 
       player.x = nextX;
       player.y = nextY;
+      player.dirX = dx;
+      player.dirY = dy;
 
       if (enemies.some(e => e.x === player.x && e.y === player.y)) {
         checkEnemyCollision();
-        if (gameOver) return;
+        if (gameOver) return "ended";
       }
 
-      if (targetCell === 4) {
-        collectCrystalAt(nextX, nextY);
+      const landedCell = map[player.y][player.x];
+
+      if (landedCell === 4) {
+        const delta = collectCrystalAt(player.x, player.y);
         playSound("crystal");
-        statusEl.classList.remove("danger-text");
+        statusEl.classList.remove("danger-text", "fury-text");
         statusEl.classList.add("bonus-text");
-        statusEl.textContent = "Cristal apanhado! +1 moeda e -1s no tempo!";
-      } else if (targetCell === 2) {
+        statusEl.textContent = selectedMode === "timed"
+          ? `Cristal apanhado! +${delta}s no tempo!`
+          : `Cristal apanhado! -${delta}s no tempo!`;
+      } else if (landedCell === 2) {
         hasKey = true;
-        map[nextY][nextX] = 0;
+        map[player.y][player.x] = 0;
         updateChaseVisuals();
 
         const data = getSavedData();
-        if (data.upgrades.boots) {
+        if (selectedMode !== "purist" && data.upgrades.boots) {
           playSound("crystal");
-          statusEl.classList.remove("danger-text");
+          statusEl.classList.remove("danger-text", "fury-text");
           statusEl.classList.add("bonus-text");
           statusEl.textContent = "Chave apanhada! Botas silenciosas dão 1,5s de vantagem...";
           chaseDelayTimeout = setTimeout(() => {
@@ -2197,7 +3361,7 @@
         } else {
           activateChaseMode();
         }
-      } else if (targetCell !== 3) {
+      } else if (landedCell !== 3) {
         playSound("step");
       }
 
@@ -2205,10 +3369,14 @@
         playSound("crystal");
       }
 
-      if (targetCell === 3 && hasKey) {
+      if (landedCell === 3 && hasKey) {
         gameOver = true;
         stopLoops();
         updateConsumableBadges();
+
+        if (seconds < 20) {
+          recordMissionProgress("fastLevels", 1);
+        }
         
         totalSteps += steps;
         totalSeconds += seconds;
@@ -2220,7 +3388,7 @@
         if (currentLevelIndex + 1 < levels.length) {
           playSound("levelWin");
           const recordMsg = brokeLevelRecord ? " (Novo recorde!)" : "";
-          statusEl.classList.remove("danger-text");
+          statusEl.classList.remove("danger-text", "fury-text");
           statusEl.classList.add("bonus-text");
           statusEl.textContent = `Nível ${currentLevelIndex + 1} feito em ${seconds}s e ${steps} passos!${recordMsg}`;
           setTimeout(() => {
@@ -2229,26 +3397,45 @@
         } else {
           playSound("gameWin");
           const brokeTotalRecord = updateTotalRecord(totalSeconds, totalSteps);
-          awardFullGameReward();
-          statusEl.classList.remove("danger-text");
+          const rewardAmount = selectedStartLevel === 0 ? awardFullGameReward() : 0;
+          statusEl.classList.remove("danger-text", "fury-text");
           statusEl.classList.add("bonus-text");
-          statusEl.textContent = `Vitória nos ${levels.length} níveis! +10 💎 e skin Campeão!`;
+          statusEl.textContent = rewardAmount > 0
+            ? `Vitória nos ${levels.length} níveis! +${rewardAmount} 💎 e skin Campeão!`
+            : `Concluíste os ${levels.length} níveis!`;
 
           showResultModal({
             type: "win",
             title: "VITÓRIA TOTAL!",
-            summary: `${levels.length} níveis em <strong>${totalSeconds}s</strong>, <strong>${totalSteps} passos</strong> e <strong>+${runCrystals} 💎</strong> no mapa.`,
-            rewardText: "👑 RECOMPENSA DE CAMPEÃO: +10 💎 e skin CAMPEÃO ARCADE desbloqueada!",
+            summary: `${levels.length} níveis (${MODE_INFO[selectedMode].label}) em <strong>${totalSeconds}s</strong> e <strong>${totalSteps} passos</strong>.`,
+            rewardText: rewardAmount > 0
+              ? `👑 RECOMPENSA DE CAMPEÃO: +${rewardAmount} 💎 e skin CAMPEÃO ARCADE desbloqueada!`
+              : "Níveis concluídos com sucesso!",
             isNewRecord: brokeTotalRecord,
             primaryLabel: "JOGAR DE NOVO",
             mode: "restartAll"
           });
         }
-        return;
+        return "ended";
       }
 
-      draw();
+      return "moved";
     }
+
+    function movePlayer(dx, dy) {
+      if (!isPlaying || gameOver) return;
+      const isFury = selectedMode !== "purist" && Date.now() < furyUntil;
+      stepSingleTile(dx, dy, isFury);
+      if (!gameOver) {
+        draw();
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      if (isPlaying) {
+        resizeCanvasForCurrentMap();
+      }
+    });
 
     window.addEventListener("keydown", (e) => {
       if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "a", "s", "d", "W", "A", "S", "D", " "].includes(e.key)) {
@@ -2271,10 +3458,18 @@
         triggerFreeze();
         return;
       }
+      if (e.key === "f" || e.key === "F") {
+        triggerFury();
+        return;
+      }
+      if (e.key === "g" || e.key === "G") {
+        triggerGhost();
+        return;
+      }
 
       if (gameOver && (e.key === " " || e.key === "Enter")) {
         if (modalMode === "restartAll") {
-          loadLevel(0);
+          loadLevel(0, true);
         } else {
           loadLevel(currentLevelIndex);
         }
@@ -2317,17 +3512,32 @@
       btn.addEventListener("mousedown", handleMove);
     });
 
+    modeNormalBtn.addEventListener("click", () => selectMode("normal"));
+    lvlButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedStartLevel = parseInt(btn.dataset.lvl, 10);
+        lvlButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+    modeTimedBtn.addEventListener("click", () => selectMode("timed"));
+    modePuristBtn.addEventListener("click", () => selectMode("purist"));
+
     playBtn.addEventListener("click", startGame);
     openShopBtn.addEventListener("click", () => openShop(activeShopTab));
     backFromShopBtn.addEventListener("click", showStartScreen);
     tabSkinsBtn.addEventListener("click", () => openShop("skins"));
+    tabTrailsBtn.addEventListener("click", () => openShop("trails"));
     tabUpgradesBtn.addEventListener("click", () => openShop("upgrades"));
 
     freezeBtn.addEventListener("click", triggerFreeze);
+    furyBtn.addEventListener("click", triggerFury);
+    ghostBtn.addEventListener("click", triggerGhost);
+
     modalMenuBtn.addEventListener("click", showStartScreen);
     modalPrimaryBtn.addEventListener("click", () => {
       if (modalMode === "restartAll") {
-        loadLevel(0);
+        loadLevel(0, true);
       } else {
         loadLevel(currentLevelIndex);
       }
@@ -2335,7 +3545,7 @@
 
     menuBtn.addEventListener("click", () => handleProtectedAction(menuBtn, showStartScreen));
     restartBtn.addEventListener("click", () => handleProtectedAction(restartBtn, () => loadLevel(currentLevelIndex)));
-    restartAllBtn.addEventListener("click", () => handleProtectedAction(restartAllBtn, () => loadLevel(0)));
+    restartAllBtn.addEventListener("click", () => handleProtectedAction(restartAllBtn, () => loadLevel(0, true)));
     
     toggleSoundBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
@@ -2352,8 +3562,8 @@
       } catch (e) {}
       renderRecordsUI();
       updateConsumableBadges();
-      statusEl.classList.remove("danger-text", "bonus-text");
-      statusEl.textContent = "Progresso, recordes e loja repostos!";
+      statusEl.classList.remove("danger-text", "bonus-text", "fury-text");
+      statusEl.textContent = "Progresso, recordes e missões repostos!";
     }));
 
     renderRecordsUI();
